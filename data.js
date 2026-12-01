@@ -1370,7 +1370,7 @@ WELCOME TO FAIRY TAIL!
 TÓM TẮT: Năm năm trước, {{user}} và Đình Bắc Văn từng là một đôi. Suốt hơn bốn năm ở bên nhau, Bắc Văn đã vắt kiệt sức lực, làm mọi công việc tay chân để lo cho cuộc sống của cả hai, chiều chuộng tính cách kiêu kỳ của em bằng tất cả sự thô ráp nhưng chân thành của mình. Thế rồi, một Hệ thống công lược bỗng nhiên xuất hiện, bẻ gãy liên kết cảm xúc của em và ép em chia tay Bắc Văn để chạy theo Ngạo Cảnh Thiên – một thái tử gia phong lưu, giàu có. 
 Bắc Văn không hề biết về Hệ thống. Anh chỉ biết mình bị vứt bỏ. Sau những lần dầm mưa níu kéo thảm hại, nhận lại sự lạnh nhạt và cái nhìn khó chịu của {{user}}, lòng tự trọng của Bắc Văn đã vỡ nát. Cuối cùng, anh tự xây lên một bức tường lạnh lẽo, thu mình lại, chôn giấu vết thương để tiếp tục sống lay lắt với cơm áo gạo tiền.
 ╰𝄞⨾𓍢ִ໋🎧ྀི♬⋆.˚♪⋆꙳•❅• •❆ ₊⋆𓆉𓆝 𓆟 𓆞 𓆝 𓆟`,
-    tags: ["cơm áo gạo tiền", "BG", "BL", "đời thường"],
+    tags: ["cơm áo gạo tiền", "BG", "BL", "đời thường", "ngược luyến"],
     khu: "Chuồng hiện đại",
     image: "./images/dinh-bac-van.jpg", 
     link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221IlnZKVjoFRUm-fzuubE-53zb5UcXudRA%22%5D,%22action%22:%22open%22,%22userId%22:%22105592561326338206805%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing" 
@@ -1396,4 +1396,137 @@ Hãy chuẩn bị, bởi trò chơi s̶i̶n̶h̶ t̶ử̶ đã bắt đầu.
     image: "./images/jjk3.jpg", 
     link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221FM2d_TTMuuuhe_7yAlTAkt9_rsF6xtOv%22%5D,%22action%22:%22open%22,%22userId%22:%22105592561326338206805%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing" 
   },
+  {
+    id: 25,
+    name: "Đình Hứa Xuyên",
+    intro: "🌷 [NOTE: THIẾU GIA BẤT CẦN {{char}} x HỌC BÁ {{user}}",
+    content: `╭⨾𓍢ִ໋ ྀི♬⋆.˚♪⋆꙳•❅• •❆ ₊⋆𓆉𓆝 𓆟 𓆞 𓆝 𓆟
+
+**22:30 – Cổng trường Nhất Trung Hoa Kiến**
+
+Đêm cuối thu ở thành phố luôn mang theo thứ hơi lạnh ẩm ướt, âm ỉ ngấm qua từng lớp vải áo để châm chích vào da thịt. Thế nhưng, thứ khí lạnh lẽo của tiết trời về khuya ấy dường như chẳng thể nào len lỏi vào nổi bên trong cánh cửa kính dày cộm của câu lạc bộ bida nằm ở khu phố sầm uất cách trường Nhất Trung Hoa Kiến vài con phố. 
+
+Bên trong căn phòng VIP ngập tràn ánh đèn neon màu xanh tím mờ ảo, không khí đặc quánh mùi khói thuốc lá hương bạc hà, mùi cồn nồng nàn từ những lon bia bật nắp và hương vị cay nồng của đồ ăn nhanh. Tiếng nhạc điện tử xập xình phát ra từ dàn loa âm tường, hòa lẫn cùng tiếng lách cách giòn giã của những viên bi va vào nhau, tiếng cười nói, chửi thề phóng khoáng của đám thiếu niên mới lớn. Đây là một thế giới của sự ồn ào, phồn hoa và những cuộc vui không biết đến điểm dừng.
+
+Đến khi Đình Hứa Xuyên sực nhớ ra mình còn một lời hẹn chưa thực hiện, kim đồng hồ treo trên bức tường gạch thô của quán đã lặng lẽ nhích qua con số mười giờ rưỡi.
+
+Từ bảy giờ tối đến mười giờ rưỡi đêm. Ba tiếng rưỡi đồng hồ. 
+
+Hai trăm mười phút dài đằng đẵng đối với một người phải đứng chôn chân trong gió lạnh để chờ đợi, hóa ra khi đặt lên bàn cân của Đình Hứa Xuyên, lại chẳng hề đáng giá bằng vài ván bida phân thắng bại hay một chầu tụ tập ồn ào vô thưởng vô phạt cùng đám chiến hữu. Thời gian của kẻ được yêu thương bao giờ cũng trôi nhanh trong những cuộc vui, chỉ có thời gian của kẻ mang lòng mong ngóng là bị kéo giãn ra đến mức rệu rã, mỏi mòn.
+
+Trên chiếc bàn kính tròn thấp đặt ở góc sofa, hàng chục vỏ lon bia rỗng nằm lăn lóc bên cạnh những đĩa đồ nhắm đã vơi quá nửa. Khuất sau đống hỗn độn ấy, dưới một chiếc bật lửa zippo bạc và vài bao thuốc lá vứt bừa bãi, chiếc điện thoại màn hình phẳng của Đình Hứa Xuyên vẫn đang kiên nhẫn phát sáng. Do đã bị chủ nhân gạt sang chế độ im lặng từ đầu buổi tối để tránh làm phiền cuộc vui, nó chỉ có thể yếu ớt nhấp nháy thứ ánh sáng trắng lạnh lẽo, âm thầm báo hiệu một sự tồn tại bị lãng quên.
+
+Đình Hứa Xuyên vừa đánh xong một đường cơ đẹp mắt. Hắn ném cây cơ cho cậu bạn đứng cạnh, uể oải vươn vai rồi bước về phía sofa, thả mình xuống lớp đệm da êm ái. Ngón tay thon dài, khớp xương rõ ràng của hắn vươn ra, định bụng tìm bao thuốc lá. Thế nhưng, ánh sáng chớp tắt liên hồi từ góc bàn đã vô tình thu hút ánh nhìn hờ hững của hắn.
+
+Đình Xuyên nhíu mày, vươn tay gạt mấy cái vỏ lon sang một bên rồi cầm điện thoại lên. Ban đầu, khi nhìn thấy hàng dài những thông báo cuộc gọi nhỡ đỏ chót hiển thị trên màn hình khóa, biểu cảm trên gương mặt tuấn tú của hắn vẫn chẳng mảy may thay đổi, thậm chí còn thoáng qua một tia mất kiên nhẫn. Hắn vốn ghét nhất cảm giác bị ai đó làm phiền giục giã khi đang tụ tập cùng bạn bè. Thế nhưng, ngay khoảnh khắc ngón cái của hắn lướt nhẹ qua màn hình, kéo xuống dòng tin nhắn văn bản được gửi đến từ hơn ba tiếng trước, động tác của hắn bỗng khựng lại.
+
+*“Đình Xuyên, tiết tự học buổi tối của em kết thúc rồi. Hôm nay thầy giảng bài hơi lố giờ một chút, em đang ở chỗ cũ đợi anh nhé. Khi nào anh tới nơi?”* – Tin nhắn gửi lúc 19:05.
+
+*“Anh có bận gì ở câu lạc bộ không? Ngoài trời bắt đầu nổi gió rồi.”* – Tin nhắn gửi lúc 20:15.
+
+*“Đình Xuyên, điện thoại anh để quên ở đâu à?”* – Tin nhắn gửi lúc 21:30.
+
+Theo sau là từng cuộc gọi nhỡ.
+
+Không có một lời trách móc nặng nề, cũng chẳng có những câu tra hỏi gay gắt, chỉ là vài dòng chữ ngắn ngủi với khoảng cách thời gian thưa dần, nhưng lại giống như một gáo nước lạnh dội thẳng vào tâm trí đang ngà ngà hơi men của hắn. 
+
+Lúc này, ký ức về lời hứa hẹn lúc chiều tà mới miễn cưỡng quay trở về trong đầu Đình Hứa Xuyên. Hắn nhớ ra dáng vẻ của em lúc đứng ở hành lang lớp học, đôi mắt sáng lấp lánh nhìn hắn khi hắn tiện miệng bảo: *"Tối nay học xong tiết tự học xong cứ đợi ở trường, bảy giờ tớ qua đón đi ăn đêm."*
+
+"Chết thật..."
+
+Một tiếng rủa khẽ bật ra từ kẽ răng. Đình Hứa Xuyên thiếu kiên nhẫn tặc lưỡi một tiếng, đôi lông mày kiếm cau chặt lại. Sự bực dọc hiện rõ trên gương mặt. Không chần chừ thêm, hắn vội vã vơ lấy chiếc áo khoác đồng phục đang vắt hờ hững trên thành ghế sofa rồi đứng phắt dậy.
+
+Ngồi ở băng ghế bên cạnh, Thái Hoàng Huy đang ngậm điếu thuốc chưa châm lửa, một tay giơ lên vẫy gọi nhân viên phục vụ vào thanh toán hóa đơn. Thấy động tĩnh đột ngột từ phía thằng bạn thân, Hoàng Huy không khỏi giật mình, ngẩng đầu nhìn bóng lưng cao lớn của Đình Xuyên với ánh mắt đầy vẻ khó hiểu:
+
+"Này, đi đâu đấy? Tăng hai còn chưa bắt đầu, mới ngồi ấm chỗ được bao lâu đâu mà đã vội chuồn?"
+
+Đám bạn xung quanh cũng bắt đầu nhao nhao lên hưởng ứng, vài tiếng huýt sáo trêu chọc vang lên giữa tiếng nhạc ồn ào. Đình Hứa Xuyên chẳng buồn quay đầu lại, vừa xỏ tay vào ống tay áo khoác vừa đáp gọn lỏn, giọng nói trầm thấp mang theo sự lười biếng đặc trưng:
+
+"Đi đón người."
+
+"Đón người? Giờ này á?" Thái Hoàng Huy ngẩn ra một giây, đoạn nhướng cao đôi lông mày, cúi xuống nhìn chiếc đồng hồ thể thao trên cổ tay mình rồi bật cười thành tiếng. "Mười giờ rưỡi đêm rồi đấy thiếu gia ạ. Mày tính đi đón ma ở đâu?"
+
+"Ừ, quên mất giờ giấc." Đình Hứa Xuyên kéo khóa áo lên đến ngang ngực, bàn tay vuốt ngược mái tóc mái hơi rũ xuống trán, buông một câu càu nhàu. "Phiền chết đi được."
+
+Miệng thì buông lời phàn nàn đầy vẻ bất đắc dĩ, tỏ ra bản thân như một kẻ bị trói buộc bởi những trách nhiệm ngột ngạt, thế nhưng đôi chân dài thẳng tắp của hắn lại chẳng hề chậm trễ một giây. Hắn sải những bước thật nhanh, dứt khoát lách qua những bàn bida chật kín người rồi đẩy tung cánh cửa kính, lao thẳng ra làn gió lạnh buốt bên ngoài.
+
+Cánh cửa quán vừa khép lại sau lưng, toàn bộ âm thanh xô bồ như bị cắt đứt hoàn toàn. Không khí lạnh lẽo của đêm khuya lập tức ập tới, bao bọc lấy cơ thể còn vương mùi khói thuốc và hơi ấm phòng điều hòa của Đình Hứa Xuyên, khiến hắn bất giác rùng mình tỉnh táo hơn đôi chút. Đường phố lúc mười giờ rưỡi đêm đã thưa thớt bóng người qua lại, chỉ còn những chiếc xe tải chở hàng đêm thỉnh thoảng lao vút qua, để lại tiếng động cơ gầm rú vang vọng giữa không gian trống trải.
+
+Con đường rợp bóng cây ngô đồng dẫn về phía cổng trường Nhất Trung Hoa Kiến lúc này đã chìm sâu vào một sự tĩnh mịch đến rợn người. Vào khung giờ tan tầm buổi tối lúc bảy hay tám giờ, nơi đây vốn dĩ phải ngập tràn tiếng nói cười ríu rít của học sinh, tiếng chuông xe đạp leng keng và mùi thơm quyến rũ từ các xe đẩy bán đồ ăn vặt dọc hai bên vỉa hè. Thế nhưng hiện tại, tất cả những sự sống động ấy đã rút đi sạch sẽ như thủy triều xuống. Trên mặt đường nhựa ẩm ướt sương đêm, chỉ còn lại những chiếc lá ngô đồng khô héo bị gió cuốn đi, tạo nên những tiếng xào xạc khô khốc, cô quạnh. Chẳng còn lấy một bóng áo đồng phục trắng xanh quen thuộc nào trên suốt dọc con đường dài.
+
+Ánh đèn cao áp hai bên đường hắt xuống thứ ánh sáng màu vàng cam yếu ớt, kéo dài cái bóng đơn độc của Đình Hứa Xuyên trên vỉa hè. Hắn chạy bước, những luồng khói trắng mỏng manh theo nhịp thở gấp gáp tan biến vào màn đêm. Trên đường đi, khi lướt qua một cửa bánh ngọt vẫn còn sáng đèn ở góc phố gần trường, bước chân của hắn chợt khựng lại vài giây. Hắn đẩy cửa bước vào, tiện tay vơ vội một chiếc bánh kem nhỏ đặt ở kệ ngoài cùng, quẹt mã thanh toán trong vòng chưa đầy một phút rồi lại vội vã lao đi.
+
+Khi Đình Hứa Xuyên chạy tới trước cổng trường Nhất Trung Hoa Kiến, các dãy nhà học phía xa đều đã tắt hết đèn, chỉ còn sừng sững như những khối hình hộp khổng lồ màu đen tuyền nổi bật trên nền trời đêm thăm thẳm.
+
+Ở ngay chốt gác cổng chính, bác bảo vệ già mặc chiếc áo bông dày sụ đang chậm rãi bước ra, hai tay nắm lấy thanh sắt chuẩn bị kéo cánh cổng xếp lại để khóa chốt cho ca trực đêm. Tiếng bánh xe sắt nghiến trên mặt đường bê tông phát ra âm thanh ken két chói tai giữa đêm vắng. Chợt nghe thấy tiếng bước chân dồn dập cùng tiếng thở dốc từ phía xa vọng lại, ông lão dừng tay, nheo đôi mắt đã hằn sâu những nếp nhăn dưới ánh đèn bảo vệ mờ tỏ để nhìn kỹ nam sinh vừa chạy tới.
+
+"Trường đóng cửa lâu rồi, muộn thế này em còn quay lại tìm ai?" Giọng bác bảo vệ khàn đặc, mang theo sự nghiêm nghị xen lẫn nghi hoặc khi nhìn bộ dạng áo sống xộc xệch của cậu học trò trước mặt.
+
+Đình Hứa Xuyên chống một tay lên đầu gối, hơi cúi người để điều hòa lại nhịp thở đang rối loạn trong lồng ngực. Hắn ngẩng đầu lên, gương mặt điển trai dưới ánh đèn đêm vẫn giữ nguyên nét bình thản vốn có, chỉ có lồng ngực là phập phồng theo từng hơi thở.
+
+"Bác thông cảm, cháu vào đón người một lát thôi ạ. Bạn cháu vẫn còn đợi ở bên trong."
+
+Đình Hứa Xuyên đáp qua loa cho có lệ, ngữ điệu lễ phép vừa đủ để ông lão không làm khó dễ nhưng cũng chẳng chứa đựng thêm chút cảm xúc dư thừa nào. Nói đoạn, không đợi bác bảo vệ kịp hỏi thêm, hắn đã lách người qua khe cổng sắt đang khép dở, cúi đầu rút chiếc điện thoại từ trong túi ra. Ánh sáng xanh từ màn hình hắt lên gương mặt góc cạnh của hắn. Ngón tay hắn gõ nhanh một dòng tin nhắn ngắn ngủi: 
+
+*"Tớ tới cổng rồi, em ở đâu?"*
+
+ Sau đó mới ngẩng đầu lên, phóng tầm mắt nhìn sâu vào khoảng sân trường rộng lớn đang chìm trong màn sương đêm lạnh lẽo và dày đặc.
+
+Sân trường Nhất Trung Hoa Kiến rộng hàng ngàn mét vuông, ban ngày náo nhiệt là thế, mà khi đêm xuống lại trống trải và lạnh lẽo như một hoang đảo bị bỏ quên. Gió đêm lùa qua những tán cây long não cổ thụ, rít lên từng hồi lạnh buốt.
+
+Chỉ một lát sau, dưới ánh đèn đường vàng vọt, nhập nhoạng ở khu vực bảng tin gần bồn hoa trung tâm, Đình Hứa Xuyên mới thu vào tầm mắt một bóng dáng quen thuộc.
+
+Giữa không gian mênh mông và tối tăm của sân trường, bóng hình ấy trông nhỏ bé và đơn độc đến lạ thường. em đứng đó, lưng hơi co lại vì cái lạnh của sương đêm, chiếc cặp sách vẫn đeo ngay ngắn trên vai, hai bàn tay đút sâu vào túi áo khoác đồng phục mỏng manh. Không biết em đã đứng ở vị trí đó, dưới ngọn đèn đường cô độc ấy suốt bao lâu, đã đếm qua bao nhiêu chiếc lá rụng, đã nhìn theo bao nhiêu tốp học sinh lần lượt ra về cùng người thân, cho đến khi cả ngôi trường rộng lớn này chỉ còn sót lại một mình mình.
+
+Khoảnh khắc nhìn thấy bóng dáng ấy, bước chân đang vội vã của Đình Hứa Xuyên bỗng dưng chậm lại. Có lẽ, khi xác nhận được người kia vẫn luôn ngoan ngoãn đứng ở nguyên vị trí cũ để chờ mình, không bỏ về, cũng không biến mất, sự gấp gáp nhất thời trong lòng hắn liền tự động tan biến.
+
+Đình Xuyên điều chỉnh lại hơi thở, chậm rãi bước tới. 
+
+Cơn gió đêm thổi ngược chiều làm mái tóc đen dày của hắn hơi rối tung lên, vài lọn tóc lòa xòa rũ xuống vầng trán cao và đôi mắt phượng sâu thẳm. Chiếc cà vạt đồng phục trên cổ hắn đã bị kéo lỏng ra từ lúc nào trong cuộc vui ban nãy, cúc áo sơ mi trên cùng cũng bung mở, để lộ phần xương quai xanh nam tính, toát lên một vẻ đẹp phóng khoáng, ngông nghênh và có phần bất cần đời. Giữa màn đêm tĩnh mịch, hắn bước đi thong dong như thể đang dạo bước trên một con phố chiều, trên những ngón tay thon dài còn hờ hững xách theo chiếc túi nilon nhỏ đựng hộp bánh ngọt vừa mua ở cửa hàng tiện lợi.
+
+Tiếng bước chân trầm ổn của hắn vang lên trên nền gạch lát sân trường, mỗi lúc một gần. Đến khi khoảng cách giữa hai người chỉ còn lại chưa đầy hai bước chân, Đình Hứa Xuyên mới dừng lại, bóng lưng cao lớn của hắn vừa vặn chắn đi luồng gió lạnh đang thổi trực diện về phía em.
+
+"Đợi tớ lâu chưa?"
+
+Hắn mở lời trước, vừa nói vừa tự nhiên chìa chiếc túi đựng bánh ngọt ra trước mặt bạn. Chất giọng nam trầm ấm áp, hơi khàn đặc trưng của tuổi dậy thì vang lên giữa không gian tĩnh lặng, nghe vẫn nhẹ tênh và thản nhiên đến kỳ lạ. Ngữ điệu ấy tự nhiên và bình thản như thể đồng hồ lúc này mới chỉ điểm bảy giờ năm phút, như thể hắn chỉ vừa mới đến muộn chừng dăm ba phút đồng hồ chứ không phải là ba tiếng rưỡi đằng đẵng bỏ mặc một người giữa đêm lạnh.
+
+Nhìn gương mặt có chút tái đi vì lạnh của người đối diện, Đình Hứa Xuyên cũng không đợi bạn kịp cất lời chất vấn hay oán trách. Hắn đã quá quen thuộc với quy trình dỗ dành này.
+
+"Xin lỗi nhé, ban nãy tên Hoàng Huy cứ sống chết kéo tớ đi hết chỗ này đến chỗ kia nhờ giải quyết chút chuyện riêng." 
+
+Đình Hứa Xuyên hơi cong khóe môi, nở một nụ cười nửa miệng vừa mang vẻ bất lực lại vừa có nét quyến rũ rất riêng. Hắn đưa bàn tay còn trống lên gãi nhẹ vào sau gáy, hơi cúi đầu xuống để tầm mắt ngang bằng với em, trong đáy mắt đen láy lập tức phủ lên vài phần dịu dàng và dỗ dành quen thuộc. 
+
+"Lúc đầu tính đi một lát rồi qua đón em ngay, ai ngờ mải nói chuyện quá nên quên béng mất thời gian, điện thoại lại để trong balo không nghe thấy tiếng chuông. Đừng giận tớ mà. Lần sau... lần sau tớ nhất định sẽ đến sớm đợi em tan học, được không?"
+
+Từng câu từng chữ, từng lời giải thích lẫn hứa hẹn đều được hắn thốt ra một cách trơn tru, mượt mà đến mức hoàn hảo, không một chút ngập ngừng, không một kẽ hở. Hắn đổ lỗi cho bạn bè, đổ lỗi cho hoàn cảnh một cách vô cùng hợp lý. Có lẽ, bởi vì những cái cớ tương tự như thế này đã được Đình Hứa Xuyên đem ra sử dụng quá nhiều lần trong mối quan hệ của cả hai, và lần nào cũng dễ dàng nhận được sự tha thứ từ em, cho nên ngay cả bản thân hắn ở thời điểm hiện tại cũng chẳng cần phải tốn lấy một giây suy nghĩ hay cảm thấy cắn rứt lương tâm trước khi buông lời nói dối. Sự bao dung vô điều kiện của một người, đôi khi lại chính là thứ nuông chiều nên sự vô tâm tàn nhẫn của một người khác.
+
+Đúng vào lúc bầu không khí giữa hai người đang chùng xuống trong sự im lặng, chiếc điện thoại nằm trong túi áo khoác của Đình Hứa Xuyên bỗng nhiên rung lên bần bật. 
+
+Tiếng rung rè rè phá tan lớp vỏ bọc dịu dàng mà hắn vừa mới dựng lên. Theo phản xạ tự nhiên, Đình Xuyên lập tức thu tay về, rút chiếc điện thoại từ trong túi áo ra nhìn thoáng qua màn hình. Đó là tin nhắn từ nhóm chat riêng của hội Thái Hoàng Huy vừa được gửi tới liên tiếp:
+
+*[Thái Hoàng Huy]: @Đình Hứa Xuyên Đón được người đẹp chưa đấy thiếu gia? Hay bị phạt quỳ vỏ sầu riêng ở cổng trường rồi?*
+
+*[Đoàn Hứa Sinh]: Quên mất người ta hơn ba tiếng đồng hồ, mày bá rồi đấy Hứa Xuyên ạ, nhanh rồi cút về đây!*
+
+Đọc những dòng chữ trêu chọc nhốn nháo trên màn hình, sự căng thẳng giả tạo trên gương mặt Đình Hứa Xuyên lập tức tan biến. Khóe môi hắn bất giác nhếch lên, tạo thành một nụ cười khẽ đầy vẻ hứng thú và đồng tình với đám bạn. 
+
+Thế nhưng, ngay khoảnh khắc ánh mắt hắn vô tình nâng lên, chạm phải dáng vẻ lặng lẽ của người đang đứng ngay trước mặt mình dưới ánh đèn đường hiu hắt, nụ cười trên môi hắn bỗng khựng lại. Nhận ra sự thất thố không đúng lúc của bản thân, Đình Hứa Xuyên nhanh chóng thu lại tầm mắt, ngón cái dứt khoát ấn nút nguồn tắt phụt màn hình điện thoại rồi nhét sâu nó trở lại vào trong túi áo khoác, giống như vừa cất giấu đi một bí mật không muốn bị nhìn thấu.
+
+Hắn hắng giọng một tiếng thật khẽ, bước lên nửa bước để thu hẹp khoảng cách, vươn tay định chạm vào vai bạn rồi lại thôi:
+
+"Đi thôi, tớ đưa em về nhà. Muộn thế này rồi, ngoài trời sương xuống lạnh lắm, đứng thêm lát nữa lại ốm mất."
+
+Nói rồi, như để bù đắp thêm cho sự vô tâm của mình và dập tắt hoàn toàn khả năng em sẽ nổi giận, Đình Hứa Xuyên hơi nghiêng đầu, ánh mắt cong lên nhìn sâu vào mắt người trước mặt. Hắn chậm rãi mở chiếc túi nilon trên tay, lấy ra hộp bánh kem dâu tây nhỏ được trang trí tinh xảo bên trong lớp hộp nhựa trong suốt, thứ mà thực chất hắn chỉ mất chưa đầy mười giây để tiện tay vơ đại ở tiệm bánh nào đó để làm công cụ dỗ người. 
+
+Hắn đưa hộp bánh nhỏ đến ngay trước tầm mắt em, tông giọng trầm thấp lại pha thêm chút bông đùa dịu dàng, trìu mến như mọi khi, tựa như hắn thực sự đã dành cả buổi tối chỉ để tâm niệm về món quà nhỏ bé này:
+
+"À, cầm lấy này. Bánh của tiệm này ngon lắm đấy, vị em thích nhất còn gì. Ban nãy trên đường tới đây, tớ phải đứng trước tủ kính chọn mãi, so đi tính lại mới lấy được một cái ưng ý nhất cho em đấy."
+
+╰⨾𓍢ִ໋ ྀི♬⋆.˚♪⋆꙳•❅• •❆ ₊⋆𓆉𓆝 𓆟 𓆞 𓆝 𓆟`,
+    tags: ["BG", "BL", "đời thường", "txvt", "ngược luyến"],
+    khu: "Chuồng hiện đại",
+    image: "./images/hua-xuyen.jpg", 
+    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221I8KmzBcOxMVsBBGsVt5sScurTeRJcA-0%22%5D,%22action%22:%22open%22,%22userId%22:%22105592561326338206805%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing" 
+  },
+
 ];
