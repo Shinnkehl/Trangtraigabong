@@ -504,6 +504,18 @@
     .gb2-hud-bar{position:absolute;left:17.12%;width:12.12%;height:5.2%;border-radius:1.05cqw;background:#eabddd;overflow:hidden;display:flex;align-items:center;justify-content:center;isolation:isolate;pointer-events:none}.gb2-hud-food{top:11.69%}.gb2-hud-mood{top:18.29%}.gb2-hud-bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#e9a6cb,#e5afd4);width:100%;z-index:-1;transition:width .3s}.gb2-hud-bar span{font-size:1.84cqw;color:#65406b;font-weight:800;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
     .gb2-hit{position:absolute;display:block;border:0;background:transparent;box-shadow:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border-radius:2.1cqw;transition:background .15s,box-shadow .15s}.gb2-hit:not(:disabled):hover,.gb2-hit:not(:disabled):focus-visible{background:#ffffff29;box-shadow:inset 0 0 0 .24cqw #b575ac,0 0 0 .2cqw #fff2f8;outline:0}.gb2-hit:active:not(:disabled){background:#b86d9b3d}.gb2-hit:disabled{background:#79516b28;cursor:wait;box-shadow:inset 0 0 0 .14cqw #ad89a2}.gb2-gear{left:92.9%;top:2.2%;width:6.1%;height:10.2%;border-radius:1.7cqw}.gb2-pet-hit{left:31%;top:30.5%;width:33.4%;height:51.2%;border-radius:20%;z-index:2}.gb2-pet-hit:hover:not(:disabled){background:transparent;box-shadow:none}.gb2-pet-hit:focus-visible{outline:2px dashed #a46ba9!important;outline-offset:-3px}.gb2-desktop-actions{position:absolute;inset:0;pointer-events:none;z-index:4}.gb2-desktop-actions .gb2-hit{pointer-events:auto;top:81.7%;height:17.3%}.gb2-action-feed{left:37.55%;width:11.7%}.gb2-action-play{left:52.55%;width:12.8%}.gb2-action-rest{left:68.2%;width:13.15%}.gb2-action-bath{left:84.62%;width:12.9%}
     .gb2-effects{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}.gb2-effect{position:absolute;font-size:clamp(14px,4cqw,44px);font-weight:800;line-height:1;color:#c95e9a;text-shadow:1px 2px 0 #fff;filter:drop-shadow(0 2px 2px #a05d9160);animation:gb2-rise 1.6s ease-out both;transform-origin:center;white-space:nowrap}.gb2-effect[data-kind=rest]{color:#8a79bb;font-family:monospace}.gb2-effect[data-kind=bath]{color:#a1d6e8}.gb2-effect[data-kind=play]{color:#e2b35b}.gb2-effect:nth-child(2){animation-delay:.15s}.gb2-effect:nth-child(3){animation-delay:.3s}.gb2-effect:nth-child(4){animation-delay:.42s}.gb2-scene[data-action=rest] .gb2-art{filter:saturate(.82) brightness(.91)}@keyframes gb2-rise{0%{opacity:0;transform:translateY(12px) scale(.68)}18%{opacity:1;transform:translateY(0) scale(1.05)}65%{opacity:1}100%{opacity:0;transform:translateY(-4cqw) scale(.84)}}
+    .gb2-emotion{position:absolute;left:52%;top:34%;z-index:4;min-width:2.1em;height:2.1em;padding:0 .35em;display:grid;place-items:center;border:2px solid #e9b5d0;border-radius:999px;background:#fff8fd;color:#c96d9e;font-size:clamp(17px,3.2cqw,34px);line-height:1;box-shadow:0 3px 0 #d9a3c3,0 5px 12px #86527825;opacity:0;transform:translateY(8px) scale(.7);pointer-events:none;transition:opacity .18s ease,transform .22s cubic-bezier(.2,.8,.2,1)}
+    .gb2-emotion.is-visible{opacity:1;transform:translateY(0) scale(1);animation:gb2-emotion-bob 1.15s ease-in-out infinite alternate}
+    .gb2-emotion[data-emotion="happy"]{color:#d85f9b}.gb2-emotion[data-emotion="sad"]{color:#8298c8}.gb2-emotion[data-emotion="hungry"]{color:#d99a55}.gb2-emotion[data-emotion="sleepy"]{color:#8c7ab8}.gb2-emotion[data-emotion="dirty"]{color:#8da9a0}.gb2-emotion[data-emotion="love"]{color:#e45b9b}.gb2-emotion[data-emotion="play"]{color:#d59b43}.gb2-emotion[data-emotion="bath"]{color:#70b8d2}
+    @keyframes gb2-emotion-bob{from{margin-top:0}to{margin-top:-7px}}
+    .gb2-scene[data-action="play"] .gb2-art{animation:gb2-scene-play .48s ease-in-out 2}
+    .gb2-scene[data-action="feed"] .gb2-art{animation:gb2-scene-feed .38s ease-in-out 2}
+    .gb2-scene[data-action="pet"] .gb2-art{animation:gb2-scene-pet .55s ease-in-out 2}
+    @keyframes gb2-scene-play{0%,100%{filter:none}50%{filter:brightness(1.05) saturate(1.12)}}
+    @keyframes gb2-scene-feed{0%,100%{filter:none}50%{filter:brightness(1.06)}}
+    @keyframes gb2-scene-pet{0%,100%{filter:none}50%{filter:brightness(1.07) saturate(1.08)}}
+    @media(prefers-reduced-motion:reduce){.gb2-emotion.is-visible,.gb2-scene[data-action] .gb2-art{animation:none!important;transition:none!important}}
+
     /* Ẩn hàng nút dành cho điện thoại trên máy tính */
     .gb2-mobile-actions {
         display: none;
@@ -1095,6 +1107,7 @@
           <button type="button" class="gb2-hit gb2-gear" id="gb2-gear" aria-label="Cài đặt" aria-controls="gb2-settings" aria-expanded="false"></button>
           <button type="button" class="gb2-hit gb2-pet-hit" id="gb-room" aria-label="Xoa đầu nhân vật" title="Chạm để xoa đầu bé"></button>
           <div id="gb2-effects" class="gb2-effects" aria-hidden="true"></div>
+          <div id="gb2-emotion" class="gb2-emotion" data-emotion="happy" aria-hidden="true">♡</div>
 <div id="gb-floating-speech" class="gb-speech" hidden aria-live="polite"></div>
           <div class="gb2-desktop-actions" role="group" aria-label="Chăm sóc bé">
             <button class="gb2-hit gb2-action-feed" type="button" data-gb-action="feed" aria-label="Cho ăn"></button>
@@ -1417,6 +1430,10 @@ function pickIdleSpeech() {
     // Hiện lời thoại hành động trên đầu
     showSpeech(a.msg, 5000);
     nextIdleSpeech = now + 8000;
+    showReaction(key==='pet'?'love':key, key==='rest'?4500:2400);
+    playActionEffects(key);
+    scene.dataset.action=key;
+    window.setTimeout(()=>{if(scene.dataset.action===key)scene.removeAttribute('data-action');},key==='rest'?4600:1200);
     
     $("gb-pet-status").textContent="+"+a.xp+" EXP"+(a.coins>=0?" · +":" · ")+a.coins+" 🌾"+(state.level>before?" · 🎉 Lên Lv."+state.level+"! Thưởng 15 hạt thóc.":"");
     persistPet();refreshPet();draw();
@@ -1435,6 +1452,46 @@ function pickIdleSpeech() {
   const scene=$('gb2-scene'), effectLayer=$('gb2-effects'), settings=$('gb2-settings');
   const settingsButtons=[$('gb2-gear'),$('gb2-header-settings')].filter(Boolean);
   let lastEffectStamp=0;
+  let reactionUntil=0;
+  let reactionEmotion='';
+  const emotionFaces={happy:'♡',sad:'☹',hungry:'🍓',sleepy:'zZ',dirty:'🫧',love:'♥',play:'✦',bath:'🫧',feed:'🍓',rest:'zZ',gift:'🎀'};
+  function getPetEmotion(){
+    if(state.food<25)return 'hungry';
+    if(state.energy<25)return 'sleepy';
+    if(state.clean<25)return 'dirty';
+    if(state.mood<35)return 'sad';
+    if(state.love>=70)return 'love';
+    if(state.mood>=70)return 'happy';
+    return 'play';
+  }
+  function showReaction(kind,duration=2400){
+    reactionEmotion=kind;reactionUntil=Date.now()+duration;
+    const badge=$('gb2-emotion');if(!badge)return;
+    badge.dataset.emotion=kind;badge.textContent=emotionFaces[kind]||'♡';
+    badge.classList.remove('is-visible');void badge.offsetWidth;badge.classList.add('is-visible');
+  }
+  function renderEmotion(){
+    const badge=$('gb2-emotion');if(!badge||!state)return;
+    const now=Date.now();
+    const kind=now<reactionUntil?reactionEmotion:getPetEmotion();
+    badge.dataset.emotion=kind;badge.textContent=emotionFaces[kind]||'♡';
+    badge.classList.add('is-visible');
+  }
+  function playActionEffects(key){
+    if(!effectLayer)return;
+    const icons=animations[key]||['♡','✧'];
+    effectLayer.replaceChildren();
+    icons.forEach((icon,index)=>{
+      const particle=document.createElement('span');
+      particle.className='gb2-effect';particle.dataset.kind=key;particle.textContent=icon;
+      particle.style.left=(key==='rest'?54:48+index*5)+'%';
+      particle.style.top=(key==='rest'?37:43+index*3)+'%';
+      particle.style.animationDelay=(index*.14)+'s';
+      effectLayer.append(particle);
+    });
+    window.setTimeout(()=>{if(effectLayer.isConnected)effectLayer.replaceChildren();},2200);
+  }
+
 
   function toggleSettings(force){
     const openSettings=typeof force==='boolean'?force:settings.hidden;
@@ -1459,6 +1516,7 @@ function pickIdleSpeech() {
     $('gb2-exp-label').textContent='EXP '+state.xp+' / 100';
     $('gb2-exp-fill').style.width=state.xp+'%';
     $('gb2-bond').textContent='♡ '+state.love;
+    renderEmotion();
 
     const now = Date.now();
 
@@ -1492,6 +1550,7 @@ if (petDialog.open && now >= nextIdleSpeech && now >= speechVisibleUntil && effe
     frameId = 0;
     toggleSettings(false);
     effectLayer.replaceChildren();
+    $('gb2-emotion')?.classList.remove('is-visible');
     hideSpeech();
   }
 
