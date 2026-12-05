@@ -1062,7 +1062,7 @@
         <div class="gb-stats" id="gb-stats"></div>
         <h3>🎀 Tủ đồ &amp; trang trí phòng</h3>
         <div class="gb-field-grid">
-          <label class="gb-field">Trang phục<select id="gb-outfit"><option value="bunny">Thỏ bông trắng</option><option value="berry">Thỏ dâu hồng (Lv.2)</option><option value="lavender">Thỏ oải hương (Lv.3)</option><option value="mint">Thỏ bạc hà (Lv.4)</option></select></label>
+          <label class="gb-field">Trang phục<select id="gb-outfit"><option value="bunny">Thỏ bông trắng</option></select></label>
           <label class="gb-field">Phòng ngủ<select id="gb-decor"><option value="pink">Hồng kẹo ngọt</option><option value="purple">Tím mộng mơ (Lv.2)</option><option value="green">Vườn bạc hà (Lv.3)</option></select></label>
         </div>
         <p class="gb-note">Mỗi lần chăm sóc nhận EXP và hạt thóc. Lên cấp để mở khóa màu trang phục và nội thất. Tặng quà tốn 10 hạt thóc.</p>
@@ -1214,7 +1214,7 @@
     statDefs.forEach(([k])=>{state[k]=clamp(Number.isFinite(state[k])?state[k]:(k==="love"?0:100));});
     state.level=clamp(Math.floor(Number(state.level)||1),1,999);state.xp=clamp(Math.floor(Number(state.xp)||0),0,99);state.coins=clamp(Math.floor(Number(state.coins)||0),0,999999);
     state.nickname=typeof state.nickname==="string"?state.nickname.slice(0,24):"";
-    if(!Object.hasOwn(outfitLocks,state.outfit)||state.level<outfitLocks[state.outfit])state.outfit="bunny";
+    state.outfit="bunny";
     if(!Object.hasOwn(decorLocks,state.decor)||state.level<decorLocks[state.decor])state.decor="pink";
     state.cooldowns=state.cooldowns&&typeof state.cooldowns==="object"?state.cooldowns:{};
     state.last=Number.isFinite(state.last)?state.last:Date.now();
