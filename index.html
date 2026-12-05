@@ -1457,21 +1457,20 @@ if (speechVisibleUntil > 0 && now >= speechVisibleUntil) {
 }
 
 // Tự động hiện lời thoại idle mỗi 8 giây
-if (petDialog.open && !active && now >= nextIdleSpeech) {
+if (petDialog.open && now >= nextIdleSpeech) {
   showSpeech(pickIdleSpeech(), 4000);
   nextIdleSpeech = now + 8000;
 }
-  
-    
 
-  function startAnimation(){
+} 
+
+function startAnimation(){
     draw();
     if(!frameId){
       frameId = setInterval(()=>{
         if(!petDialog.open){ stopAnimation(); return; }
         applyDecay();
         refreshPet();
-        draw();
         hideSpeech();
       }, 500);
     }
