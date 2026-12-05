@@ -426,7 +426,45 @@
     .gb-meter i{display:block;height:100%;border-radius:8px;background:#d36d94;transition:width .25s}
     .gb-stage{position:relative;overflow:hidden;border:2px solid #b784a1;border-radius:16px;background:#f5d9e6;aspect-ratio:360 / 216;isolation:isolate}
     .gb-stage canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:manipulation;cursor:pointer}
-    .gb-speech{position:absolute;left:50%;top:5%;transform:translateX(-50%);border:2px solid #ac769c;border-radius:13px;background:#fff7fb;color:#62354c;max-width:88%;width:max-content;text-align:center;font-size:clamp(11px,2.5vw,15px);padding:6px 12px;box-shadow:3px 3px 0 #e8bacd;pointer-events:none}
+    .gb-speech{
+  position:absolute;
+  left:50%;
+  top:6%;
+  transform:translateX(-50%);
+  border:2px solid #ac769c;
+  border-radius:16px;
+  background:#fff7fb;
+  color:#62354c;
+  max-width:78%;
+  width:max-content;
+  text-align:center;
+  font-size:clamp(12px,2.6vw,15px);
+  padding:8px 14px;
+  box-shadow:3px 3px 0 #e8bacd;
+  pointer-events:none;
+  z-index:5;
+  line-height:1.35;
+  transition:opacity .25s ease;
+}
+.gb-speech::after{
+  content:"";
+  position:absolute;
+  bottom:-9px;
+  left:50%;
+  transform:translateX(-50%);
+  border:8px solid transparent;
+  border-top-color:#ac769c;
+}
+.gb-speech::before{
+  content:"";
+  position:absolute;
+  bottom:-6px;
+  left:50%;
+  transform:translateX(-50%);
+  border:6px solid transparent;
+  border-top-color:#fff7fb;
+  z-index:1;
+}
     .gb-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
     .gb-actions button{display:grid;gap:4px;place-items:center;padding:10px 4px;font-size:13px;min-height:66px}
     .gb-actions b{font-size:24px;line-height:1}
@@ -1032,6 +1070,7 @@
           <button type="button" class="gb2-hit gb2-gear" id="gb2-gear" aria-label="Cài đặt" aria-controls="gb2-settings" aria-expanded="false"></button>
           <button type="button" class="gb2-hit gb2-pet-hit" id="gb-room" aria-label="Xoa đầu nhân vật" title="Chạm để xoa đầu bé"></button>
           <div id="gb2-effects" class="gb2-effects" aria-hidden="true"></div>
+<div id="gb-floating-speech" class="gb-speech" hidden aria-live="polite"></div>
           <div class="gb2-desktop-actions" role="group" aria-label="Chăm sóc bé">
             <button class="gb2-hit gb2-action-feed" type="button" data-gb-action="feed" aria-label="Cho ăn"></button>
             <button class="gb2-hit gb2-action-play" type="button" data-gb-action="play" aria-label="Chơi"></button>
@@ -1231,7 +1270,7 @@
     }
   }
   let effect="",effectUntil=0,frameId=0,lastFrame=0,lastTick=0;
-  const actions={
+    const actions={
     feed:{d:{food:25,clean:-3},xp:12,coins:3,msg:"Măm măm! Ngon quá đi ♡",icon:"♥"},
     play:{d:{mood:25,energy:-12,food:-6},xp:15,coins:4,msg:"Chơi nữa đi mà!",icon:"★"},
     rest:{d:{energy:35,mood:4},xp:8,coins:2,msg:"Bé ngủ một lát nhé... zZ",icon:"zZ"},
@@ -1239,17 +1278,73 @@
     pet:{d:{love:8,mood:8},xp:8,coins:2,msg:"Bé thích được xoa đầu ♡",icon:"♥"},
     gift:{d:{love:20,mood:15},xp:18,coins:-10,msg:"Quà cho bé thật sao?!",icon:"★"}
   };
+
+  // ===== Lời thoại tự nhiên trên đầu =====
+  const idlePhrases = [
+    "Hôm nay ở cùng bé nhé ♡",
+    "Cậu ơi, chơi với bé đi!",
+    "Bé thích được xoa đầu lắm~",
+    "Ngủ một chút thôi nha... zZ",
+    "Cho bé ăn đi, đói quá!",
+    "Tắm rửa xong thơm phức!",
+    "Cảm ơn cậu nhiều lắm ♡",
+    "Bé yêu cậu nhất!",
+    "Hạt thóc ngon quá đi!",
+    "Cậu đang nghĩ gì vậy?",
+    "Ở bên cậu vui quá!",
+    "Bé muốn nghỉ ngơi một chút...",
+    "Chơi game với bé nha!",
+    "Xinh chưa? Bé đẹp không?",
+    "Đừng bỏ bé một mình nhé~",
+    "Bé nhớ cậu rồi đó...",
+    "Hôm nay trời đẹp quá!",
+    "Cậu có mang quà không? ♡"
+  ];
+  let speechVisibleUntil = 0;
+  let nextIdleSpeech = 0;
+  let lastIdleIndex = -1;
+
+  function showSpeech(text, duration = 7000) {
+    const floatEl = $("gb-floating-speech");
+    const bottomEl = $("gb-speech");
+    if (floatEl) {
+      floatEl.textContent = text;
+      floatEl.hidden = false;
+    }
+    if (bottomEl) bottomEl.textContent = text;
+    speechVisibleUntil = Date.now() + duration;
+  }
+
+  function hideSpeech() {
+    const floatEl = $("gb-floating-speech");
+    if (floatEl) floatEl.hidden = true;
+  }
+
+  function pickIdleSpeech() {
+    let idx;
+    do {
+      idx = Math.floor(Math.random() * idlePhrases.length);
+    } while (idx === lastIdleIndex && idlePhrases.length > 1);
+    lastIdleIndex = idx;
+    return idlePhrases[idx];
+  }
+
   function selectPet(id){
     if(!catalog.some(c=>c.id===String(id)))id="default";
-    if(state)persistPet();selected=String(id);save("selectedPet",selected);loadPet();effect="";effectUntil=0;$("gb-speech").textContent="Chào cậu! ♡";$("gb-pet-status").textContent="Đã chọn "+byId(selected).name+".";
+    if(state)persistPet();selected=String(id);save("selectedPet",selected);loadPet();effect="";effectUntil=0;
+    showSpeech("Chào cậu! ♡", 7000);
+    $("gb-pet-status").textContent="Đã chọn "+byId(selected).name+".";
+    nextIdleSpeech = Date.now() + 15000;
     refreshPet();draw();
   }
+
   const statBox=$("gb-stats");
   [...statDefs,["xp","⭐ EXP"]].forEach(([key,label])=>{
     const box=node("div",undefined,"gb-stat");
     const line=node("div");line.append(node("span",label));const val=node("span","100/100");val.id="gb-val-"+key;line.append(val);
     const meter=node("div",undefined,"gb-meter");const bar=node("i");bar.id="gb-bar-"+key;meter.append(bar);box.append(line,meter);statBox.append(box);
   });
+
   function refreshPet(){
     if(!state)return;
     $("gb-pet-name").textContent=state.nickname||byId(selected).name;
@@ -1262,11 +1357,17 @@
     if(!storageOK)$("gb-save-note").textContent="Lưu trữ cục bộ không khả dụng; tiến trình có thể mất khi tải lại.";
     const now=Date.now();
     all("[data-gb-action]",petDialog).forEach(b=>{const k=b.dataset.gbAction;const wait=Number(state.cooldowns[k])||0;b.disabled=wait>now||(k==="gift"&&state.coins<10);b.title=k==="gift"?"Tốn 10 hạt thóc":wait>now?"Đợi một chút nhé":"";});
-    if(effectUntil<now){
-      const low=state.food<30?"Bé hơi đói rồi...":state.energy<30?"Bé muốn đi ngủ...":state.clean<30?"Bé muốn tắm!":state.mood<30?"Chơi với bé nhé!":"Hôm nay ở cùng bé nhé ♡";
-      if($("gb-speech").textContent!==low)$("gb-speech").textContent=low;
+    
+    // Chỉ tự động đổi lời thoại trạng thái khi không đang hiện lời thoại
+    if(effectUntil < now && speechVisibleUntil < now){
+      const low = state.food<30 ? "Bé hơi đói rồi..." :
+                  state.energy<30 ? "Bé muốn đi ngủ..." :
+                  state.clean<30 ? "Bé muốn tắm!" :
+                  state.mood<30 ? "Chơi với bé nhé!" : null;
+      if(low) showSpeech(low, 7000);
     }
   }
+
   function act(key){
     if(!state||!Object.hasOwn(actions,key))return;
     applyDecay();
@@ -1279,23 +1380,29 @@
     state.xp+=a.xp;state.coins=clamp(state.coins+a.coins,0,999999);
     while(state.xp>=100){state.xp-=100;if(state.level<999){state.level++;state.coins=clamp(state.coins+15,0,999999);}}
     state.cooldowns[key]=now+8000;effect=key;effectUntil=now+(key==="rest"?4500:2300);
-    $("gb-speech").textContent=a.msg;
+    
+    // Hiện lời thoại hành động trên đầu
+    showSpeech(a.msg, key==="rest" ? 4500 : 7000);
+    
     $("gb-pet-status").textContent="+"+a.xp+" EXP"+(a.coins>=0?" · +":" · ")+a.coins+" 🌾"+(state.level>before?" · 🎉 Lên Lv."+state.level+"! Thưởng 15 hạt thóc.":"");
+    nextIdleSpeech = now + 15000; // reset timer idle sau khi hành động
     persistPet();refreshPet();draw();
   }
+
   $("gb-pet-select").addEventListener("change",e=>selectPet(e.target.value));
   $("gb-pet-name-input").addEventListener("input",e=>{state.nickname=e.target.value.slice(0,24);persistPet();refreshPet();});
   $("gb-outfit").addEventListener("change",e=>{const v=e.target.value;if(Object.hasOwn(outfitLocks,v)&&state.level>=outfitLocks[v])state.outfit=v;persistPet();refreshPet();draw(performance.now());});
   $("gb-decor").addEventListener("change",e=>{const v=e.target.value;if(Object.hasOwn(decorLocks,v)&&state.level>=decorLocks[v])state.decor=v;persistPet();refreshPet();draw(performance.now());});
   all("[data-gb-action]",petDialog).forEach(b=>b.addEventListener("click",()=>act(b.dataset.gbAction)));
-  $("gb-room").addEventListener("click",()=>act("pet"));
+  $("gb-room")?.addEventListener("click",()=>act("pet"));
   window.addEventListener("pagehide",persistPet);
   loadPet();refreshPet();
 
   // V3: render the supplied chibi artwork and keep all game controls live.
   const scene=$('gb2-scene'), effectLayer=$('gb2-effects'), settings=$('gb2-settings');
-  const settingsButtons=[$('gb2-gear'),$('gb2-header-settings')];
+  const settingsButtons=[$('gb2-gear'),$('gb2-header-settings')].filter(Boolean);
   let lastEffectStamp=0;
+
   function toggleSettings(force){
     const openSettings=typeof force==='boolean'?force:settings.hidden;
     settings.hidden=!openSettings;settingsButtons.forEach(b=>b.setAttribute('aria-expanded',String(openSettings)));
@@ -1303,24 +1410,76 @@
     else if(petDialog.open){petDialog.scrollTop=0;}
   }
   settingsButtons.forEach(b=>b.addEventListener('click',()=>toggleSettings()));
-  $('gb2-settings-close').addEventListener('click',()=>{toggleSettings(false);$('gb2-header-settings').focus();});
+  $('gb2-settings-close')?.addEventListener('click',()=>{toggleSettings(false);$('gb2-header-settings')?.focus();});
+
   const animations={feed:['🍓','♡','✧'],play:['✦','♡','✧'],rest:['z','Z','z'],bath:['○','🫧','○','✧'],pet:['♡','♥','♡','♥'],gift:['🎀','✦','♥']};
-  function updateMeter(id,value){const bar=$(id);bar.firstElementChild.style.width=value+'%';bar.lastElementChild.textContent=value+' / 100';bar.setAttribute('aria-valuenow',String(value));}
+
+  function updateMeter(id,value){const bar=$(id);if(!bar)return;bar.firstElementChild.style.width=value+'%';bar.lastElementChild.textContent=value+' / 100';bar.setAttribute('aria-valuenow',String(value));}
+
   function draw(){
     if(!state)return;
     scene.dataset.outfit=state.outfit;scene.dataset.decor=state.decor;
     updateMeter('gb2-hud-food',state.food);updateMeter('gb2-hud-mood',state.mood);
-    $('gb2-phone-level').textContent='Lv.'+state.level;$('gb2-phone-food').textContent='🍓 '+state.food+'/100';$('gb2-phone-mood').textContent='😊 '+state.mood+'/100';
-    $('gb2-exp-label').textContent='EXP '+state.xp+' / 100';$('gb2-exp-fill').style.width=state.xp+'%';$('gb2-bond').textContent='♡ '+state.love;
-    const active=effectUntil>Date.now()?effect:'';
-    if(scene.dataset.action!==active)scene.dataset.action=active;
-    if(active&&lastEffectStamp!==effectUntil){
-      lastEffectStamp=effectUntil;effectLayer.replaceChildren();const symbols=animations[active]||['♡'];
-      symbols.forEach((symbol,i)=>{const p=node('span',symbol,'gb2-effect');p.dataset.kind=active;p.style.left=(active==='rest'?60+i*4:40+i*6)+'%';p.style.top=(active==='bath'?52+(i%2)*8:38+(i%2)*9)+'%';effectLayer.append(p);});
-    }else if(!active&&effectLayer.childElementCount){effectLayer.replaceChildren();}
+    $('gb2-phone-level').textContent='Lv.'+state.level;
+    $('gb2-phone-food').textContent='🍓 '+state.food+'/100';
+    $('gb2-phone-mood').textContent='😊 '+state.mood+'/100';
+    $('gb2-exp-label').textContent='EXP '+state.xp+' / 100';
+    $('gb2-exp-fill').style.width=state.xp+'%';
+    $('gb2-bond').textContent='♡ '+state.love;
+
+    const now = Date.now();
+    const active = effectUntil > now ? effect : '';
+
+    if(scene.dataset.action !== active) scene.dataset.action = active;
+
+    if(active && lastEffectStamp !== effectUntil){
+      lastEffectStamp = effectUntil;
+      effectLayer.replaceChildren();
+      const symbols = animations[active] || ['♡'];
+      symbols.forEach((symbol,i)=>{
+        const p = node('span',symbol,'gb2-effect');
+        p.dataset.kind = active;
+        p.style.left = (active==='rest' ? 60+i*4 : 40+i*6) + '%';
+        p.style.top  = (active==='bath' ? 52+(i%2)*8 : 38+(i%2)*9) + '%';
+        effectLayer.append(p);
+      });
+    } else if(!active && effectLayer.childElementCount){
+      effectLayer.replaceChildren();
+    }
+
+    // Ẩn lời thoại khi hết thời gian
+    if (speechVisibleUntil > 0 && now >= speechVisibleUntil) {
+      hideSpeech();
+      speechVisibleUntil = 0;
+    }
+
+    // Tự động hiện lời thoại idle mỗi 15 giây (chỉ khi không đang action và dialog đang mở)
+    if (petDialog.open && !active && now >= nextIdleSpeech) {
+      showSpeech(pickIdleSpeech(), 7000);
+      nextIdleSpeech = now + 15000;
+    }
   }
-  function startAnimation(){draw();if(!frameId){frameId=setInterval(()=>{if(!petDialog.open){stopAnimation();return;}applyDecay();refreshPet();draw();},500);}}
-  function stopAnimation(){if(frameId)clearInterval(frameId);frameId=0;toggleSettings(false);effectLayer.replaceChildren();}
+
+  function startAnimation(){
+    draw();
+    if(!frameId){
+      frameId = setInterval(()=>{
+        if(!petDialog.open){ stopAnimation(); return; }
+        applyDecay();
+        refreshPet();
+        draw();
+      }, 500);
+    }
+  }
+
+  function stopAnimation(){
+    if(frameId) clearInterval(frameId);
+    frameId = 0;
+    toggleSettings(false);
+    effectLayer.replaceChildren();
+    hideSpeech();
+  }
+
   draw();
 
 })();
