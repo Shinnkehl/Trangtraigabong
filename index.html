@@ -383,6 +383,63 @@
     }
     @media (max-width: 480px) { .character-grid { grid-template-columns: 1fr; } }
   </style>
+
+  <!-- GB_FARM_UPGRADE_V1: CSS -->
+  <style>
+    .gb-tools{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 auto 22px;padding:0 14px;max-width:960px}
+    .gb-btn,.gb-tools button{font:inherit;font-weight:700;min-height:43px;cursor:pointer;border:1px solid var(--border);border-radius:13px;padding:10px 15px;background:var(--pink-light);color:var(--pink-dark);transition:transform .15s,background .15s}
+    .gb-btn:hover,.gb-tools button:hover{transform:translateY(-2px);border-color:var(--pink)}
+    .gb-btn:focus-visible,.gb-modal :focus-visible,.gb-tools button:focus-visible{outline:3px solid #9a67ba;outline-offset:3px}
+    .gb-btn:disabled{opacity:.55;cursor:wait;transform:none}
+    .gb-primary{background:#a94767;color:#fff;border-color:#a94767}
+    .gb-tools button{flex:0 1 220px;box-shadow:var(--shadow)}
+    .gb-modal{box-sizing:border-box;max-height:calc(100dvh - 24px);width:min(840px,calc(100% - 20px));max-width:none;margin:auto;padding:0;border:1px solid var(--border);border-radius:22px;background:var(--bg);color:var(--pink-dark);box-shadow:0 20px 80px #50243b55;overflow:auto;overscroll-behavior:contain;z-index:9999}
+    .gb-modal:not([open]){display:none}
+    .gb-modal::backdrop{background:#30152488;backdrop-filter:blur(4px)}
+    .gb-modal-header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;background:var(--nav-bg);border-bottom:1px solid var(--border);backdrop-filter:blur(12px)}
+    .gb-modal h2{margin:0;font-size:clamp(18px,4vw,24px);color:var(--pink-dark)}
+    .gb-modal h3{margin:0 0 8px;font-size:15px}
+    .gb-modal p{line-height:1.55;margin:8px 0}
+    .gb-modal small,.gb-note{font-size:12px;color:var(--muted);line-height:1.55}
+    .gb-close{font-size:24px;min-width:42px;padding:3px 10px}
+    .gb-body{padding:16px 18px 24px;display:grid;gap:14px}
+    .gb-card{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:13px}
+    .gb-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+    .gb-field{display:grid;gap:6px;font-size:13px;font-weight:700;min-width:0}
+    .gb-field input,.gb-field select,.gb-field textarea,.gb-copy{font:inherit;box-sizing:border-box;width:100%;min-width:0;min-height:43px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--input-bg);color:var(--pink-dark)}
+    .gb-field textarea,.gb-copy{resize:vertical;min-height:96px;line-height:1.5}
+    .gb-form{display:grid;gap:12px}
+    .gb-field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .gb-stars{display:flex;gap:4px;justify-content:center}
+    .gb-stars button{border:0;background:none;font-size:34px;line-height:1.2;color:#b16f12;min-width:43px;cursor:pointer;padding:2px}
+    [data-theme="dark"] .gb-stars button{color:#f2c36c}
+    .gb-review{padding:12px 0;border-top:1px solid var(--border);overflow-wrap:anywhere}
+    .gb-review p{white-space:pre-wrap}
+    .gb-review-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+    .gb-review-head button{padding:5px 9px;min-height:34px}
+    .gb-pet-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .gb-pet-name{font-size:17px;font-weight:bold;overflow-wrap:anywhere}
+    .gb-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+    .gb-stat{font-size:12px;min-width:0}
+    .gb-stat div{display:flex;justify-content:space-between;gap:3px;margin-bottom:4px;white-space:nowrap}
+    .gb-meter{height:8px;border-radius:8px;background:var(--pink-light);overflow:hidden}
+    .gb-meter i{display:block;height:100%;border-radius:8px;background:#d36d94;transition:width .25s}
+    .gb-stage{position:relative;overflow:hidden;border:2px solid #b784a1;border-radius:16px;background:#f5d9e6;aspect-ratio:360 / 216;isolation:isolate}
+    .gb-stage canvas{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:manipulation;cursor:pointer}
+    .gb-speech{position:absolute;left:50%;top:5%;transform:translateX(-50%);border:2px solid #ac769c;border-radius:13px;background:#fff7fb;color:#62354c;max-width:88%;width:max-content;text-align:center;font-size:clamp(11px,2.5vw,15px);padding:6px 12px;box-shadow:3px 3px 0 #e8bacd;pointer-events:none}
+    .gb-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    .gb-actions button{display:grid;gap:4px;place-items:center;padding:10px 4px;font-size:13px;min-height:66px}
+    .gb-actions b{font-size:24px;line-height:1}
+    .gb-panel{display:grid;gap:10px}
+    .gb-modal details summary{cursor:pointer;font-weight:bold;min-height:38px;display:flex;align-items:center}
+    .gb-modal [hidden]{display:none!important}
+    .gb-link{color:var(--pink-dark);text-decoration:underline;text-underline-offset:3px}
+    .gb-message{font-size:13px;min-height:18px;color:var(--pink-dark);overflow-wrap:anywhere}
+    .gb-summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .gb-summary strong{font-size:23px;color:var(--pink-dark)}
+    @media(max-width:550px){.gb-body{padding:12px;gap:10px}.gb-modal-header{padding:12px}.gb-card{padding:10px}.gb-field-grid{grid-template-columns:1fr}.gb-actions{grid-template-columns:repeat(3,minmax(0,1fr))}.gb-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.gb-tools button{flex:1 1 140px;padding:10px 6px;font-size:13px}.gb-modal{border-radius:15px}}
+    @media(prefers-reduced-motion:reduce){.gb-btn,.gb-tools button,.gb-meter i{transition:none}.gb-btn:hover,.gb-tools button:hover{transform:none}}
+  </style>
 </head>
 <body>
 
@@ -906,6 +963,438 @@
         }
       }
     });
+  </script>
+
+  <!-- GB_FARM_UPGRADE_V1: Feedback and Pixel Pet dialogs -->
+  <dialog id="gb-feedback" class="gb-modal" aria-labelledby="gb-feedback-title">
+    <header class="gb-modal-header"><h2 id="gb-feedback-title">💌 Góc Feedback</h2><button type="button" class="gb-btn gb-close" data-gb-close aria-label="Đóng">×</button></header>
+    <div class="gb-body">
+      <section class="gb-card">
+        <h3>🌷 Gửi lời nhắn cho Shinn</h3>
+        <p>Hãy chia sẻ cảm nhận về trang trại hoặc chú gà mà bạn yêu thích nhé!</p>
+        <form id="gb-feedback-form" class="gb-form">
+          <div class="gb-stars" role="group" aria-label="Chọn số sao">
+            <button type="button" data-gb-star="1" aria-label="1 sao">☆</button><button type="button" data-gb-star="2" aria-label="2 sao">☆</button><button type="button" data-gb-star="3" aria-label="3 sao">☆</button><button type="button" data-gb-star="4" aria-label="4 sao">☆</button><button type="button" data-gb-star="5" aria-label="5 sao">☆</button>
+          </div>
+          <small id="gb-rating-label" aria-live="polite" style="text-align:center"></small>
+          <div class="gb-field-grid">
+            <label class="gb-field">Tên / biệt danh<input id="gb-review-name" maxlength="40" placeholder="Ẩn danh nếu bỏ trống"></label>
+            <label class="gb-field">Đánh giá cho<select id="gb-review-target"></select></label>
+          </div>
+          <label class="gb-field">Nội dung feedback<textarea id="gb-review-text" maxlength="1200" minlength="3" required placeholder="Điều bạn thích hoặc muốn trang trại cải thiện..."></textarea></label>
+          <small id="gb-feedback-mode"></small>
+          <button class="gb-btn gb-primary" id="gb-submit-review" type="submit">💌 Lưu feedback</button>
+          <div id="gb-feedback-status" class="gb-message" role="status"></div>
+          <div id="gb-send-box" class="gb-card gb-panel" hidden>
+            <strong>Gửi bản feedback cho Shinn</strong>
+            <small>Sao chép lời nhắn rồi gửi qua kênh liên hệ của trang trại. Website không tự gửi tin nhắn.</small>
+            <textarea id="gb-copy-text" class="gb-copy" readonly aria-label="Feedback để sao chép"></textarea>
+            <div class="gb-row"><button type="button" id="gb-copy-button" class="gb-btn">📋 Sao chép</button><a class="gb-btn gb-link" id="gb-fb-link" href="https://www.facebook.com/share/18uTvgBHKz/" target="_blank" rel="noopener noreferrer">Facebook ↗</a><a class="gb-btn gb-link" id="gb-dc-link" href="https://discord.gg/rgN6QMPTFP" target="_blank" rel="noopener noreferrer">Discord ↗</a></div>
+          </div>
+        </form>
+      </section>
+      <section class="gb-card">
+        <div class="gb-summary"><strong id="gb-review-average">—</strong><div><h3>Feedback của bạn</h3><small id="gb-review-count">Chưa có feedback đã lưu</small></div></div>
+        <p class="gb-note">Danh sách này chỉ lưu trên trình duyệt hiện tại, không phải bảng đánh giá công khai.</p>
+        <div id="gb-review-list"></div>
+      </section>
+    </div>
+  </dialog>
+  <dialog id="gb-pet" class="gb-modal" aria-labelledby="gb-pet-title">
+    <header class="gb-modal-header"><h2 id="gb-pet-title">🐣 Nhà Gà Bông</h2><button type="button" class="gb-btn gb-close" data-gb-close aria-label="Đóng">×</button></header>
+    <div class="gb-body">
+      <section class="gb-card">
+        <div class="gb-field-grid">
+          <label class="gb-field">Chọn nhân vật để nhận nuôi<select id="gb-pet-select"></select></label>
+          <label class="gb-field">Đặt biệt danh cho bé<input id="gb-pet-name-input" maxlength="24" placeholder="Tên thân mật"></label>
+        </div>
+        <div class="gb-pet-top" style="margin-top:12px">
+          <span class="gb-pet-name" id="gb-pet-name"></span><strong id="gb-level"></strong><strong id="gb-coins"></strong>
+        </div>
+        <div class="gb-stats" id="gb-stats"></div>
+      </section>
+      <div class="gb-stage">
+        <canvas id="gb-room" width="360" height="216" aria-label="Phòng ngủ pixel của nhân vật; chạm vào nhân vật để xoa đầu"></canvas>
+        <div id="gb-speech" class="gb-speech" aria-live="polite">Chào cậu! ♡</div>
+      </div>
+      <div class="gb-actions" aria-label="Chăm sóc nhân vật">
+        <button class="gb-btn" data-gb-action="feed" type="button"><b>🍓</b>Cho ăn</button>
+        <button class="gb-btn" data-gb-action="play" type="button"><b>🎮</b>Chơi</button>
+        <button class="gb-btn" data-gb-action="rest" type="button"><b>🛏️</b>Nghỉ ngơi</button>
+        <button class="gb-btn" data-gb-action="bath" type="button"><b>🫧</b>Tắm rửa</button>
+        <button class="gb-btn" data-gb-action="pet" type="button"><b>💗</b>Xoa đầu</button>
+        <button class="gb-btn" data-gb-action="gift" type="button"><b>🎁</b>Tặng quà</button>
+      </div>
+      <div class="gb-message" id="gb-pet-status" role="status"></div>
+      <details class="gb-card">
+        <summary>👗 Tủ đồ &amp; trang trí phòng</summary>
+        <div class="gb-field-grid">
+          <label class="gb-field">Trang phục<select id="gb-outfit"><option value="bunny">Thỏ bông trắng</option><option value="berry">Thỏ dâu hồng (Lv.2)</option><option value="lavender">Thỏ oải hương (Lv.3)</option><option value="mint">Thỏ bạc hà (Lv.4)</option></select></label>
+          <label class="gb-field">Phòng ngủ<select id="gb-decor"><option value="pink">Hồng kẹo ngọt</option><option value="purple">Tím mộng mơ (Lv.2)</option><option value="green">Vườn bạc hà (Lv.3)</option></select></label>
+        </div>
+        <p class="gb-note">Thăng cấp để mở khóa màu trang phục và nội thất. Quà tặng tốn 10 hạt thóc.</p>
+      </details>
+      <small id="gb-save-note">Tiến trình được lưu riêng theo từng nhân vật trên thiết bị này. Các chỉ số giảm dần theo thời gian, nhưng bé sẽ không biến mất.</small>
+    </div>
+  </dialog>
+
+  <script>
+  (function gbInit(){
+  "use strict";
+  // Optional real submission endpoint (e.g. an account-owned Formspree form).
+  // Leave empty to keep the transparent local save + contact-channel workflow.
+  const FEEDBACK_ENDPOINT = "";
+  const $ = id => document.getElementById(id);
+  const all = (selector, root=document) => Array.from(root.querySelectorAll(selector));
+  const node = (tag, value, cls) => { const n=document.createElement(tag); if(value!==undefined)n.textContent=value; if(cls)n.className=cls; return n; };
+  const feedback=$("gb-feedback"), petDialog=$("gb-pet");
+  if(!feedback||!petDialog||document.querySelector(".gb-tools")) return;
+  const storageKey="gbFarmUpgrade.v1.";
+  let storageOK=true;
+  function read(key,fallback){try{const v=localStorage.getItem(storageKey+key);return v===null?fallback:JSON.parse(v);}catch(e){storageOK=false;return fallback;}}
+  function save(key,value){try{localStorage.setItem(storageKey+key,JSON.stringify(value));return true;}catch(e){storageOK=false;return false;}}
+  let catalog=[{id:"default",name:"Gà Bông"}];
+  try {
+    if(typeof characters!=="undefined" && Array.isArray(characters)){
+      const seen=new Set(["default"]);
+      characters.forEach(c=>{if(!c||c.id===undefined||!c.name)return;const id=String(c.id);if(!seen.has(id)){seen.add(id);catalog.push({id,name:String(c.name)});}});
+    }
+  }catch(e){console.warn("Gà Bông: dùng nhân vật mặc định.",e);}
+  const byId=id=>catalog.find(c=>c.id===String(id))||catalog[0];
+  const addOption=(select,id,label)=>{const o=node("option",label);o.value=id;select.append(o);};
+  addOption($("gb-review-target"),"website","Trang Trại Gà Bông (website)");
+  catalog.filter(c=>c.id!=="default").forEach(c=>addOption($("gb-review-target"),c.id,c.name));
+  catalog.forEach(c=>addOption($("gb-pet-select"),c.id,c.name));
+  const shortcuts=node("div",undefined,"gb-tools");
+  function shortcut(label,fn){const b=node("button",label,"gb-btn");b.type="button";b.addEventListener("click",fn);return b;}
+  shortcuts.append(shortcut("🐣 Nhà Gà Bông",()=>open(petDialog)),shortcut("💌 Feedback & Đánh giá",()=>open(feedback)));
+  const hero=document.querySelector("#main-view .hero");
+  if(hero)hero.after(shortcuts);else document.querySelector(".navbar")?.after(shortcuts);
+  const detail=document.querySelector(".char-page-info");
+  if(detail){
+    const row=node("div",undefined,"gb-tools");row.style.cssText="justify-content:flex-start;margin:12px 0 0;padding:0";
+    function currentDetail(){
+      const match=location.hash.match(/^#character-(.+)$/);
+      if(match&&catalog.some(c=>c.id===match[1]))return match[1];
+      return (catalog.find(c=>c.name===$("detail-name")?.textContent)||catalog[0]).id;
+    }
+    row.append(shortcut("🐣 Nhận nuôi",()=>{selectPet(currentDetail());open(petDialog);}),shortcut("💌 Đánh giá",()=>{const id=currentDetail();$("gb-review-target").value=id==="default"?"website":id;open(feedback);}));
+    detail.append(row);
+  }
+  let oldOverflow="", opened=null;
+  function open(dialog){
+    if(opened&&opened!==dialog)close(opened);
+    if(dialog.open)return;
+    oldOverflow=document.body.style.overflow;
+    document.body.style.overflow="hidden";
+    opened=dialog;
+    if(typeof dialog.showModal==="function")dialog.showModal();else dialog.setAttribute("open","");
+    if(dialog===petDialog){applyDecay();refreshPet();startAnimation();}
+    else{renderReviews();}
+  }
+  function cleanup(dialog){
+    if(opened===dialog){document.body.style.overflow=oldOverflow;opened=null;}
+    if(dialog===petDialog){stopAnimation();persistPet();}
+  }
+  function close(dialog){if(typeof dialog.close==="function"&&dialog.open)dialog.close();else{dialog.removeAttribute("open");cleanup(dialog);}}
+  [feedback,petDialog].forEach(d=>{
+    all("[data-gb-close]",d).forEach(b=>b.addEventListener("click",()=>close(d)));
+    d.addEventListener("close",()=>cleanup(d));
+    d.addEventListener("click",e=>{if(e.target===d){const rect=d.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)close(d);}});
+  });
+  // Feedback: private local history, explicit delivery to owner via existing channels.
+  const FEEDBACK_ON=/^https:\/\/[^ ]+$/i.test(FEEDBACK_ENDPOINT);
+  let reviews=read("reviews",[]);
+  if(!Array.isArray(reviews))reviews=[];
+  reviews=reviews.filter(r=>r&&typeof r.text==="string"&&typeof r.name==="string"&&Number.isInteger(r.stars)&&r.stars>=1&&r.stars<=5&&Number.isFinite(r.date)).slice(0,100);
+  let rating=5;
+  const ratingNames=["","Chưa hài lòng","Cần cải thiện","Khá ổn","Rất tốt","Tuyệt vời!"];
+  const stars=all("[data-gb-star]",feedback);
+  function setRating(n){rating=n;stars.forEach(b=>{const active=Number(b.dataset.gbStar)<=n;b.textContent=active?"★":"☆";b.setAttribute("aria-pressed",String(Number(b.dataset.gbStar)===n));});$("gb-rating-label").textContent=n+"/5 • "+ratingNames[n];}
+  stars.forEach(b=>b.addEventListener("click",()=>setRating(Number(b.dataset.gbStar))));
+  setRating(5);
+  $("gb-feedback-mode").textContent=FEEDBACK_ON?"Feedback sẽ được gửi qua dịch vụ đã cấu hình.":"Feedback được lưu trên máy; sau đó bạn có thể sao chép và gửi cho Shinn qua Facebook hoặc Discord.";
+  $("gb-submit-review").textContent=FEEDBACK_ON?"💌 Gửi feedback":"💌 Lưu feedback & chuẩn bị gửi";
+  function renderReviews(){
+    const list=$("gb-review-list");list.replaceChildren();
+    $("gb-review-average").textContent=reviews.length?(reviews.reduce((s,r)=>s+r.stars,0)/reviews.length).toFixed(1)+" ★":"—";
+    $("gb-review-count").textContent=reviews.length+" feedback trên thiết bị này";
+    if(!reviews.length){list.append(node("p","Chưa có lời nhắn nào. Hãy là người đầu tiên!","gb-note"));return;}
+    reviews.forEach(r=>{
+      const item=node("article",undefined,"gb-review");
+      const head=node("div",undefined,"gb-review-head");
+      const name=node("div");name.append(node("strong",r.name),node("div","★".repeat(r.stars)+"☆".repeat(5-r.stars)+" · "+String(r.target||"Website"),"gb-note"));
+      const del=node("button","Xóa","gb-btn");del.type="button";del.setAttribute("aria-label","Xóa feedback của "+r.name);del.addEventListener("click",()=>{if(!confirm("Xóa feedback đã lưu trên máy?"))return;reviews=reviews.filter(x=>x!==r);save("reviews",reviews);renderReviews();});
+      head.append(name,del);item.append(head,node("p",r.text),node("small",new Date(r.date).toLocaleString("vi-VN")+(r.delivered?" · Đã gửi":" · Bản lưu riêng")));
+      list.append(item);
+    });
+  }
+  function makeMessage(r){return "FEEDBACK – TRANG TRẠI GÀ BÔNG\nTên: "+r.name+"\nĐánh giá: "+r.stars+"/5 sao\nDành cho: "+r.target+"\n\n"+r.text;}
+  $("gb-feedback-form").addEventListener("submit",async e=>{
+    e.preventDefault();
+    const content=$("gb-review-text").value.trim();
+    if(content.length<3){$("gb-feedback-status").textContent="Hãy nhập ít nhất 3 ký tự.";return;}
+    const submit=$("gb-submit-review");
+    if(submit.disabled)return;
+    const sel=$("gb-review-target");
+    const r={name:$("gb-review-name").value.trim()||"Ẩn danh",target:sel.selectedOptions[0]?.textContent||"Website",stars:rating,text:content,date:Date.now(),delivered:false};
+    submit.disabled=true;
+    let message="";
+    try{
+      if(FEEDBACK_ON){
+        const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),12000);
+        try{
+          const response=await fetch(FEEDBACK_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({name:r.name,rating:r.stars,target:r.target,message:r.text}),signal:controller.signal});
+          if(!response.ok)throw Error("Feedback HTTP "+response.status);
+          r.delivered=true;message="Đã gửi feedback thành công!";
+        }catch(err){message="Chưa gửi được qua máy chủ. Bạn vẫn có thể gửi bằng kênh liên hệ bên dưới.";}
+        finally{clearTimeout(timeout);}
+      }else message="Đã chuẩn bị lời nhắn. Hãy sao chép và gửi cho Shinn.";
+      reviews.unshift(r);reviews=reviews.slice(0,100);
+      const saved=save("reviews",reviews);
+      if(!saved)message+=" Trình duyệt không cho lưu lâu dài.";
+      $("gb-copy-text").value=makeMessage(r);
+      $("gb-send-box").hidden=r.delivered;
+      $("gb-feedback-status").textContent=message;
+      $("gb-review-text").value="";
+      renderReviews();
+    }finally{submit.disabled=false;}
+  });
+  $("gb-copy-button").addEventListener("click",async()=>{
+    const field=$("gb-copy-text");
+    try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(field.value);$("gb-feedback-status").textContent="Đã sao chép! Hãy mở Facebook hoặc Discord và dán lời nhắn.";}
+    catch(e){field.focus();field.select();field.setSelectionRange(0,field.value.length);$("gb-feedback-status").textContent="Hãy nhấn giữ đoạn văn đã chọn và chọn Sao chép.";}
+  });
+  renderReviews();
+
+  // Pixel nursery: independent local save per catalog character.
+  const defaults=()=>({nickname:"",level:1,xp:0,coins:20,food:100,mood:100,energy:100,clean:100,love:0,outfit:"bunny",decor:"pink",last:Date.now(),cooldowns:{}});
+  let selected=String(read("selectedPet","default"));
+  if(!catalog.some(c=>c.id===selected))selected="default";
+  let state;
+  const statDefs=[["food","🍓 No"],["mood","😊 Vui"],["energy","⚡ Sức"],["clean","🫧 Sạch"],["love","💗 Thân mật"]];
+  const outfitLocks={bunny:1,berry:2,lavender:3,mint:4}, decorLocks={pink:1,purple:2,green:3};
+  const clamp=(x,min=0,max=100)=>Math.max(min,Math.min(max,x));
+  function loadPet(){
+    const v=read("pet."+selected,{});
+    state=Object.assign(defaults(),v&&typeof v==="object"?v:{});
+    statDefs.forEach(([k])=>{state[k]=clamp(Number.isFinite(state[k])?state[k]:(k==="love"?0:100));});
+    state.level=clamp(Math.floor(Number(state.level)||1),1,999);state.xp=clamp(Math.floor(Number(state.xp)||0),0,99);state.coins=clamp(Math.floor(Number(state.coins)||0),0,999999);
+    state.nickname=typeof state.nickname==="string"?state.nickname.slice(0,24):"";
+    if(!Object.hasOwn(outfitLocks,state.outfit)||state.level<outfitLocks[state.outfit])state.outfit="bunny";
+    if(!Object.hasOwn(decorLocks,state.decor)||state.level<decorLocks[state.decor])state.decor="pink";
+    state.cooldowns=state.cooldowns&&typeof state.cooldowns==="object"?state.cooldowns:{};
+    state.last=Number.isFinite(state.last)?state.last:Date.now();
+    applyDecay();$("gb-pet-name-input").value=state.nickname;$("gb-pet-select").value=selected;
+  }
+  function persistPet(){if(state){if(!save("pet."+selected,state))$("gb-save-note").textContent="Trình duyệt không cho lưu lâu dài. Tiến trình có thể mất khi tải lại trang.";}}
+  function applyDecay(){
+    if(!state)return;
+    const now=Date.now();if(now<state.last)state.last=now;
+    const steps=Math.min(576,Math.floor((now-state.last)/300000));
+    if(steps>0){
+      for(const [k,rate] of [["food",2],["mood",1],["energy",1],["clean",1]])state[k]=Math.max(0,state[k]-steps*rate);
+      state.last=steps===576?now:state.last+steps*300000;persistPet();
+    }
+  }
+  let effect="",effectUntil=0,frameId=0,lastFrame=0,lastTick=0;
+  const actions={
+    feed:{d:{food:25,clean:-3},xp:12,coins:3,msg:"Măm măm! Ngon quá đi ♡",icon:"♥"},
+    play:{d:{mood:25,energy:-12,food:-6},xp:15,coins:4,msg:"Chơi nữa đi mà!",icon:"★"},
+    rest:{d:{energy:35,mood:4},xp:8,coins:2,msg:"Bé ngủ một lát nhé... zZ",icon:"zZ"},
+    bath:{d:{clean:40,mood:5},xp:10,coins:3,msg:"Thơm tho sạch sẽ rồi!",icon:"○"},
+    pet:{d:{love:8,mood:8},xp:8,coins:2,msg:"Bé thích được xoa đầu ♡",icon:"♥"},
+    gift:{d:{love:20,mood:15},xp:18,coins:-10,msg:"Quà cho bé thật sao?!",icon:"★"}
+  };
+  function selectPet(id){
+    if(!catalog.some(c=>c.id===String(id)))id="default";
+    if(state)persistPet();selected=String(id);save("selectedPet",selected);loadPet();effect="";effectUntil=0;$("gb-speech").textContent="Chào cậu! ♡";$("gb-pet-status").textContent="Đã chọn "+byId(selected).name+".";
+    refreshPet();
+  }
+  const statBox=$("gb-stats");
+  [...statDefs,["xp","⭐ EXP"]].forEach(([key,label])=>{
+    const box=node("div",undefined,"gb-stat");
+    const line=node("div");line.append(node("span",label));const val=node("span","100/100");val.id="gb-val-"+key;line.append(val);
+    const meter=node("div",undefined,"gb-meter");const bar=node("i");bar.id="gb-bar-"+key;meter.append(bar);box.append(line,meter);statBox.append(box);
+  });
+  function refreshPet(){
+    if(!state)return;
+    $("gb-pet-name").textContent=state.nickname||byId(selected).name;
+    $("gb-level").textContent="Lv."+state.level;
+    $("gb-coins").textContent="🌾 "+state.coins;
+    [...statDefs,["xp","EXP"]].forEach(([key])=>{$("gb-val-"+key).textContent=state[key]+"/100";$("gb-bar-"+key).style.width=state[key]+"%";});
+    for(const [id,locks,choice] of [["gb-outfit",outfitLocks,state.outfit],["gb-decor",decorLocks,state.decor]]){
+      const select=$(id);Array.from(select.options).forEach(o=>{o.disabled=state.level<locks[o.value];});select.value=choice;
+    }
+    if(!storageOK)$("gb-save-note").textContent="Lưu trữ cục bộ không khả dụng; tiến trình có thể mất khi tải lại.";
+    const now=Date.now();
+    all("[data-gb-action]",petDialog).forEach(b=>{const k=b.dataset.gbAction;const wait=Number(state.cooldowns[k])||0;b.disabled=wait>now||(k==="gift"&&state.coins<10);b.title=k==="gift"?"Tốn 10 hạt thóc":wait>now?"Đợi một chút nhé":"";});
+    if(effectUntil<now){
+      const low=state.food<30?"Bé hơi đói rồi...":state.energy<30?"Bé muốn đi ngủ...":state.clean<30?"Bé muốn tắm!":state.mood<30?"Chơi với bé nhé!":"Hôm nay ở cùng bé nhé ♡";
+      if($("gb-speech").textContent!==low)$("gb-speech").textContent=low;
+    }
+  }
+  function act(key){
+    if(!state||!Object.hasOwn(actions,key))return;
+    applyDecay();
+    const now=Date.now(),a=actions[key];
+    if((Number(state.cooldowns[key])||0)>now)return;
+    if(key==="gift"&&state.coins<10){$("gb-pet-status").textContent="Cần thêm hạt thóc để tặng quà.";return;}
+    if(key==="play"&&state.energy<12){$("gb-pet-status").textContent="Bé mệt rồi, hãy cho bé nghỉ ngơi trước nhé!";return;}
+    const before=state.level;
+    for(const [k,d] of Object.entries(a.d))state[k]=clamp(state[k]+d);
+    state.xp+=a.xp;state.coins=clamp(state.coins+a.coins,0,999999);
+    while(state.xp>=100){state.xp-=100;if(state.level<999){state.level++;state.coins=clamp(state.coins+15,0,999999);}}
+    state.cooldowns[key]=now+8000;effect=key;effectUntil=now+(key==="rest"?4500:2300);
+    $("gb-speech").textContent=a.msg;
+    $("gb-pet-status").textContent="+"+a.xp+" EXP"+(a.coins>=0?" · +":" · ")+a.coins+" 🌾"+(state.level>before?" · 🎉 Lên Lv."+state.level+"! Thưởng 15 hạt thóc.":"");
+    persistPet();refreshPet();
+  }
+  $("gb-pet-select").addEventListener("change",e=>selectPet(e.target.value));
+  $("gb-pet-name-input").addEventListener("input",e=>{state.nickname=e.target.value.slice(0,24);persistPet();refreshPet();});
+  $("gb-outfit").addEventListener("change",e=>{const v=e.target.value;if(Object.hasOwn(outfitLocks,v)&&state.level>=outfitLocks[v])state.outfit=v;persistPet();refreshPet();draw(performance.now());});
+  $("gb-decor").addEventListener("change",e=>{const v=e.target.value;if(Object.hasOwn(decorLocks,v)&&state.level>=decorLocks[v])state.decor=v;persistPet();refreshPet();draw(performance.now());});
+  all("[data-gb-action]",petDialog).forEach(b=>b.addEventListener("click",()=>act(b.dataset.gbAction)));
+  $("gb-room").addEventListener("click",()=>act("pet"));
+  window.addEventListener("pagehide",persistPet);
+  loadPet();refreshPet();
+
+  // Handmade low-resolution pixel scene; no external assets or libraries.
+  const canvas=$("gb-room"),ctx=canvas.getContext("2d");
+  if(!ctx){$("gb-pet-status").textContent="Thiết bị không hỗ trợ Canvas, nhưng vẫn có thể chăm sóc bé.";}
+  const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+  const ink="#986e83";
+  function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));}
+  function poly(points,c,stroke=null,w=1){
+    ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(Math.round(x),Math.round(y)):ctx.moveTo(Math.round(x),Math.round(y)));ctx.closePath();ctx.fillStyle=c;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.lineJoin="miter";ctx.stroke();}
+  }
+  function pixelBox(x,y,w,h,c,outline=ink,k=3){
+    poly([[x+k,y],[x+w-k,y],[x+w-k,y+k],[x+w,y+k],[x+w,y+h-k],[x+w-k,y+h-k],[x+w-k,y+h],[x+k,y+h],[x+k,y+h-k],[x,y+h-k],[x,y+k],[x+k,y+k]],c,outline);
+  }
+  function heart(x,y,s,c="#df739e"){
+    const p=[[0,1],[1,0],[3,0],[4,1],[5,0],[7,0],[8,1],[8,3],[4,7],[0,3]];
+    poly(p.map(([a,b])=>[x+a*s,y+b*s]),c);
+  }
+  const rooms={
+    pink:{wall:"#f6dce6",stripe:"#f3d3e0",floor:"#eec6d5",line:"#dbaabd",curtain:"#ec91b9",light:"#f9cde1",rug:"#f1b4d0",bed:"#eaa6be"},
+    purple:{wall:"#eae0fa",stripe:"#e3d6f5",floor:"#d6c9ec",line:"#bca6d7",curtain:"#a99bdc",light:"#ddd2fa",rug:"#c9b2ec",bed:"#b9abe7"},
+    green:{wall:"#e2f3df",stripe:"#d9edd5",floor:"#cce7d4",line:"#a7cbb7",curtain:"#8fbdaf",light:"#c5eadb",rug:"#b8e4cb",bed:"#a1d1b5"}
+  };
+  const clothes={bunny:["#fff6f1","#e8dce3","#efb8d1"],berry:["#fbd2e5","#e8a1c2","#d77aa2"],lavender:["#e5d7fa","#c4b2e8","#b9a0de"],mint:["#d7f2e5","#afdaca","#8fc5b8"]};
+  function cloud(x,y){rect(x,y+5,31,8,"#fff8fc");rect(x+5,y+1,11,9,"#fff8fc");rect(x+14,y-3,10,11,"#fff8fc");rect(x+23,y+2,6,7,"#fff8fc");}
+  function room(){
+    const p=rooms[state.decor]||rooms.pink;
+    rect(0,0,360,146,p.wall);
+    for(let x=0;x<360;x+=24)rect(x,0,10,146,p.stripe);
+    rect(0,137,360,9,"#d6a8ba");rect(0,146,360,70,p.floor);
+    for(let y=154;y<216;y+=16)rect(0,y,360,1,p.line);
+    for(let x=-160;x<560;x+=62)poly([[180+(x-180)*.36,146],[x,216],[x+1,216],[181+(x-180)*.36,146]],p.line);
+    // Window, pane, morning sky, curtains.
+    pixelBox(119,8,123,91,"#b8869c",ink,2);rect(124,13,113,79,"#bcd9f3");
+    cloud(132,28);cloud(190,18);poly([[124,92],[124,74],[141,65],[153,72],[165,61],[181,78],[194,69],[210,78],[229,62],[237,68],[237,92]],"#a9c4ad");
+    rect(177,13,5,79,"#c18ca2");rect(124,62,113,4,"#c18ca2");rect(116,94,129,5,"#a7788d");
+    for(const [x,flip] of [[111,false],[216,true]]){
+      const pts=flip?[[x,2],[x+33,2],[x+29,30],[x+20,47],[x+29,90],[x-4,90],[x+3,48],[x-3,28]]:[[x,2],[x+33,2],[x+36,28],[x+29,48],[x+36,90],[x+3,90],[x+11,48],[x+3,28]];
+      poly(pts,p.curtain,ink);
+      ctx.save();ctx.beginPath();pts.forEach(([a,b],i)=>i?ctx.lineTo(a,b):ctx.moveTo(a,b));ctx.closePath();ctx.clip();
+      for(let xx=x-8;xx<x+40;xx+=10)rect(xx,2,5,88,p.light);
+      for(let yy=4;yy<90;yy+=10)rect(x-8,yy,50,3,"#ffffff50");
+      ctx.restore();pixelBox(x+4,43,25,7,"#e7abc3",ink,2);
+    }
+    // Bed with gingham blanket, pillow, bunny face.
+    pixelBox(9,64,91,103,"#c38fa1",ink,5);
+    pixelBox(8,91,12,80,"#d4a4b2",ink,2);pixelBox(90,91,12,80,"#d4a4b2",ink,2);
+    pixelBox(16,89,78,30,"#fff1f5",ink,6);
+    pixelBox(31,85,47,28,"#fff9f5",ink,5);
+    pixelBox(35,76,9,14,"#fff9f5",ink,2);pixelBox(64,76,9,14,"#fff9f5",ink,2);
+    rect(43,98,3,3,"#896476");rect(62,98,3,3,"#896476");rect(53,102,3,2,"#ee9ab5");heart(66,86,1,"#ed94b9");
+    pixelBox(4,110,103,48,p.bed,ink,5);
+    for(let x=9;x<102;x+=14)rect(x,113,6,41,p.light);
+    for(let y=116;y<155;y+=12)rect(7,y,97,5,"#fff3fa66");
+    rect(10,158,89,5,"#b9879b");rect(12,163,7,8,ink);rect(89,163,7,8,ink);
+    // Right shelf, plant and cabinets.
+    pixelBox(258,58,96,6,"#c495a7",ink,2);rect(266,64,4,13,"#bc879c");rect(339,64,4,13,"#bc879c");
+    pixelBox(267,40,19,18,"#fff6ed",ink,2);rect(274,23,3,20,"#758e69");
+    for(const [x,y] of [[265,23],[281,21],[265,34],[281,33],[276,13]])pixelBox(x,y,11,10,"#9cb18a","#758e69",2);
+    pixelBox(308,35,25,23,"#fff9f4",ink,4);pixelBox(310,21,7,17,"#fff9f4",ink,2);pixelBox(324,21,7,17,"#fff9f4",ink,2);
+    rect(312,44,3,3,ink);rect(326,44,3,3,ink);rect(319,48,3,2,"#d88ea7");
+    pixelBox(267,110,87,55,"#cda0ae",ink,3);
+    pixelBox(272,115,37,42,"#e1b4c1",ink,2);pixelBox(312,115,37,42,"#e1b4c1",ink,2);
+    rect(303,131,3,9,ink);rect(315,131,3,9,ink);rect(272,164,6,6,ink);rect(344,164,6,6,ink);
+    [[275,91,8,18,"#9ca7cf"],[285,85,10,24,"#e0a9bd"],[297,89,8,20,"#b8b0d1"],[307,92,8,17,"#8eb5ca"]].forEach(([x,y,w,h,c])=>pixelBox(x,y,w,h,c,ink,1));
+    pixelBox(320,92,29,17,"#f1b7d3",ink,2);heart(331,96,1,"#d37aa2");
+    // Rug and floor cushions.
+    pixelBox(101,173,157,33,p.rug,"#bf83a3",6);pixelBox(107,178,145,23,p.light,null,5);
+    rect(113,198,132,2,p.rug);
+  }
+  function cat(t){
+    const y=173+(reduced?0:Math.round(Math.sin(t/1000)));
+    pixelBox(218,y+4,51,19,"#a59aa9",ink,5);pixelBox(216,y+8,37,15,"#fff6f1",ink,5);
+    poly([[215,y+11],[211,y+1],[221,y+5],[235,y+4],[243,y-1],[245,y+13]],"#a79aaa",ink);
+    pixelBox(216,y+7,28,18,"#fff6f1",ink,5);rect(221,y+14,5,1,ink);rect(234,y+14,5,1,ink);rect(230,y+18,2,2,"#df9eaf");
+    pixelBox(255,y+13,16,9,"#a59aa9",ink,3);rect(254,y+20,8,2,"#837786");
+  }
+  function boy(t){
+    const active=effectUntil>Date.now()?effect:"";
+    const jump=!reduced&&active==="play"?Math.round(Math.abs(Math.sin(t/95))*9):0;
+    const bob=reduced?0:Math.round(Math.sin(t/480));
+    const y=112+bob-jump, x=180;
+    const [hood,shade,inside]=clothes[state.outfit]||clothes.bunny;
+    const hash=[...selected].reduce((n,c)=>((n*31+c.charCodeAt(0))>>>0),0);
+    const hair=selected==="default"?["#e9cdbf","#c9a89e","#fff0dd"]:[["#e9cdbf","#c9a89e","#fff0dd"],["#ac99b9","#8b769c","#d7c9e6"],["#8b7876","#65565f","#b19c9a"],["#d7bd9c","#b39a78","#f6e0b9"]][hash%4];
+    ctx.save();ctx.translate(x,y);
+    // Shadow, drooping hood ears, large hood and seated body.
+    pixelBox(-43,76,86,8,"#c589a65a",null,4);
+    poly([[-30,-34],[-48,-30],[-55,-17],[-57,5],[-65,31],[-64,41],[-56,45],[-47,40],[-38,19],[-32,-6]],hood,ink,2);
+    poly([[30,-34],[48,-30],[55,-17],[57,5],[65,31],[64,41],[56,45],[47,40],[38,19],[32,-6]],hood,ink,2);
+    poly([[-48,-17],[-52,12],[-58,34],[-55,37],[-49,29],[-42,4],[-39,-16]],inside);
+    poly([[48,-17],[52,12],[58,34],[55,37],[49,29],[42,4],[39,-16]],inside);
+    pixelBox(-42,-47,84,77,hood,ink,12);
+    poly([[-38,-16],[-38,-30],[-28,-42],[-9,-45],[8,-45],[28,-42],[38,-31],[38,-17],[23,-29],[0,-33],[-23,-29]],hood);
+    rect(-24,-37,4,4,"#856879");rect(20,-37,4,4,"#856879");rect(-4,-32,8,2,"#856879");
+    rect(-30,-30,7,3,inside);rect(23,-30,7,3,inside);
+    pixelBox(-25,24,50,49,hood,ink,8);
+    poly([[-10,25],[0,32],[10,25],[18,34],[12,59],[0,55],[-12,59],[-18,34]],shade);
+    // Face, layered bangs and blue-grey eyes.
+    pixelBox(-33,-25,66,57,"#ffe5da",ink,9);
+    poly([[-34,-11],[-35,-24],[-25,-34],[-11,-38],[8,-37],[25,-31],[35,-21],[34,-7],[23,-17],[19,2],[12,-9],[5,6],[-2,-12],[-12,2],[-13,-12],[-27,7],[-25,-8]],hair[0],hair[1],1);
+    poly([[-27,-24],[-12,-33],[-17,-18],[-25,-7]],hair[2]);
+    poly([[-7,-32],[7,-35],[17,-24],[11,-13],[5,-25],[-5,-12]],hair[2]);
+    poly([[23,-27],[29,-20],[24,-7],[19,-14]],hair[2]);
+    const blink=active==="rest"||(!reduced&&Math.floor(t/180)%23===0);
+    if(blink){rect(-22,10,14,2,"#796277");rect(8,10,14,2,"#796277");}
+    else{
+      for(const xx of [-23,8]){
+        pixelBox(xx,4,16,16,"#fff9f6",null,3);pixelBox(xx+3,4,11,14,"#6f87b0",null,2);rect(xx+4,5,9,5,"#5d587d");rect(xx+5,11,7,5,"#98a9cf");rect(xx+4,6,3,4,"#fff");rect(xx+11,13,2,2,"#fff");rect(xx-1,3,17,2,"#745c72");
+      }
+    }
+    rect(-29,20,9,3,"#f2a9bc");rect(20,20,9,3,"#f2a9bc");rect(-1,16,2,2,"#cf9f98");
+    if(active==="feed"){pixelBox(-3,22,6,5,"#a96e7f",null,1);}else{rect(-3,23,6,1,"#a77982");rect(-1,24,3,1,"#a77982");}
+    // Sleeves, paws, feet, ribbon details.
+    poly([[-23,31],[-29,39],[-25,56],[-13,62],[-5,54],[-10,43]],hood,ink,1.5);
+    poly([[23,31],[29,39],[25,56],[13,62],[5,54],[10,43]],hood,ink,1.5);
+    pixelBox(-17,48,14,11,"#ffe6dc",ink,3);pixelBox(3,48,14,11,"#ffe6dc",ink,3);
+    pixelBox(-30,60,29,19,hood,ink,6);pixelBox(1,60,29,19,hood,ink,6);
+    for(const xx of [-22,8]){pixelBox(xx,66,13,9,inside,null,3);rect(xx-1,64,3,3,inside);rect(xx+5,63,3,3,inside);rect(xx+11,64,3,3,inside);}
+    rect(-5,33,10,2,ink);rect(0,34,1,13,ink);
+    if(active==="feed"){pixelBox(24,31,11,13,"#e67b94",ink,3);rect(27,29,5,3,"#82ad76");rect(27,36,1,1,"#fff6f1");rect(32,39,1,1,"#fff6f1");}
+    if(active==="gift"){pixelBox(-12,48,24,20,"#f4a9cf",ink,2);rect(-2,48,4,20,"#fff1f8");rect(-12,54,24,3,"#fff1f8");heart(-4,43,1);}
+    ctx.restore();
+    if(active==="bath"){for(let i=0;i<8;i++){const xx=122+(i*19)%112,yy=145-((i*19+Math.floor(t/42))%75);pixelBox(xx,yy,6+(i%3)*3,6+(i%3)*3,"#e9f7ff99","#90c3dc",2);}}
+    else if(active==="rest"){ctx.fillStyle="#9c80b0";ctx.font="bold 13px monospace";ctx.fillText("z Z",219,85);}
+    else if(active==="pet"||active==="gift"||active==="play"){for(let i=0;i<3;i++){const xx=137+i*37,yy=70-((Math.floor(t/75)+i*7)%22);heart(xx,yy,2,i===1?"#ed9cba":"#d7719c");}}
+    else if(state.food<30||state.mood<30){rect(217,79,4,8,"#8bb7d8");rect(217,89,4,3,"#8bb7d8");}
+  }
+  function draw(t){if(!ctx||!state)return;ctx.imageSmoothingEnabled=false;room();cat(t);boy(t);}
+  function loop(t){
+    if(!petDialog.open){frameId=0;return;}
+    if(t-lastFrame>=90){draw(t);lastFrame=t;}
+    if(t-lastTick>=1000){applyDecay();refreshPet();lastTick=t;}
+    frameId=requestAnimationFrame(loop);
+  }
+  function startAnimation(){draw(performance.now());if(!frameId)frameId=requestAnimationFrame(loop);}
+  function stopAnimation(){if(frameId)cancelAnimationFrame(frameId);frameId=0;}
+})();
   </script>
 </body>
 </html>
