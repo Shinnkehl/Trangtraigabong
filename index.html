@@ -581,10 +581,11 @@
     @keyframes gb4-excited{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
     .gb2-scene[data-face="happy"] .gb4-body-copy,.gb2-scene[data-face="gift"] .gb4-body-copy{animation:gb4-excited .55s ease-in-out 3}
     .gb4-lids,.gb4-sleep-line,.gb4-happy-line,.gb4-mouth,.gb4-blush,.gb4-tears,.gb4-sparkles{opacity:0;transition:opacity .08s linear}
-    .gb2-scene.gb4-blink .gb4-lids,.gb2-scene[data-face="happy"] .gb4-lids,.gb2-scene[data-face="sleep"] .gb4-lids,.gb2-scene[data-face="yawn"] .gb4-lids,.gb2-scene[data-face="bath"] .gb4-lids,.gb2-scene[data-face="shy"] .gb4-lids,.gb2-scene[data-face="pout"] .gb4-lids{opacity:1}
+    /* GB4_NATURAL_SMILE_41: keep the original illustrated eyes during smiles. */
+    .gb2-scene.gb4-blink .gb4-lids,.gb2-scene[data-face="sleep"] .gb4-lids,.gb2-scene[data-face="yawn"] .gb4-lids,.gb2-scene[data-face="pout"] .gb4-lids{opacity:1}
     .gb2-scene.gb4-blink .gb4-sleep-line,.gb2-scene[data-face="sleep"] .gb4-sleep-line,.gb2-scene[data-face="yawn"] .gb4-sleep-line,.gb2-scene[data-face="pout"] .gb4-sleep-line{opacity:1}
-    .gb2-scene[data-face="happy"] .gb4-happy-line,.gb2-scene[data-face="bath"] .gb4-happy-line,.gb2-scene[data-face="shy"] .gb4-happy-line{opacity:1}
-    .gb2-scene[data-face="happy"] .gb4-sleep-line,.gb2-scene[data-face="bath"] .gb4-sleep-line,.gb2-scene[data-face="shy"] .gb4-sleep-line{opacity:0}
+    .gb2-scene.gb4-blink[data-face="happy"] .gb4-happy-line,.gb2-scene.gb4-blink[data-face="bath"] .gb4-happy-line,.gb2-scene.gb4-blink[data-face="shy"] .gb4-happy-line{opacity:1}
+    .gb2-scene.gb4-blink[data-face="happy"] .gb4-sleep-line,.gb2-scene.gb4-blink[data-face="bath"] .gb4-sleep-line,.gb2-scene.gb4-blink[data-face="shy"] .gb4-sleep-line{opacity:0}
     .gb2-scene[data-face="happy"] .gb4-mouth-smile,.gb2-scene[data-face="bath"] .gb4-mouth-smile,.gb2-scene[data-face="shy"] .gb4-mouth-shy,.gb2-scene[data-face="sleep"] .gb4-mouth-sleep,.gb2-scene[data-face="yawn"] .gb4-mouth-yawn,.gb2-scene[data-face="feed"] .gb4-mouth-eat,.gb2-scene[data-face="pout"] .gb4-mouth-pout,.gb2-scene[data-face="gift"] .gb4-mouth-smile,.gb2-scene[data-face="sad"] .gb4-mouth-sad{opacity:1}
     .gb2-scene[data-face="happy"] .gb4-blush,.gb2-scene[data-face="shy"] .gb4-blush,.gb2-scene[data-face="pout"] .gb4-blush,.gb2-scene[data-face="gift"] .gb4-blush{opacity:1}
     .gb2-scene[data-face="sad"] .gb4-tears,.gb2-scene[data-face="gift"] .gb4-sparkles{opacity:1}
@@ -1232,7 +1233,7 @@
   </dialog>
   <dialog id="gb-pet" class="gb-modal gb2-modal" aria-labelledby="gb-pet-title">
     <header class="gb2-header">
-      <div class="gb2-heading"><span class="gb2-kicker">FLUFFY CHICKEN FARM</span><h2 id="gb-pet-title">Nhà Gà Bông <span aria-hidden="true">♡</span> <small style="font-size:11px;color:#895477;white-space:nowrap">LIVING V4</small></h2></div>
+      <div class="gb2-heading"><span class="gb2-kicker">FLUFFY CHICKEN FARM</span><h2 id="gb-pet-title">Nhà Gà Bông <span aria-hidden="true">♡</span> <small style="font-size:11px;color:#895477;white-space:nowrap">LIVING V4.1</small></h2></div>
       <div class="gb2-header-tools"><span class="gb2-coins" id="gb-coins">🌾 20</span><button class="gb2-head-btn" type="button" id="gb2-header-settings" aria-label="Cài đặt nhà Gà Bông" aria-expanded="false" aria-controls="gb2-settings">⚙</button><button class="gb2-head-btn gb2-close" type="button" data-gb-close aria-label="Đóng Nhà Gà Bông">×</button></div>
     </header>
     <div class="gb2-main">
@@ -1255,27 +1256,27 @@
             <defs>
               <linearGradient id="gb4-lid-l" x1="0" y1="0" x2=".16" y2="1"><stop stop-color="#ffeceb"/><stop offset=".67" stop-color="#fff0ef"/><stop offset="1" stop-color="#f9ced8"/></linearGradient>
               <linearGradient id="gb4-lid-r" x1="0" y1="0" x2=".16" y2="1"><stop stop-color="#ffe8e8"/><stop offset=".65" stop-color="#fff0ef"/><stop offset="1" stop-color="#f7c7d3"/></linearGradient>
-              <radialGradient id="gb4-blush"><stop stop-color="#ee91ae" stop-opacity=".65"/><stop offset="1" stop-color="#ee91ae" stop-opacity="0"/></radialGradient>
+              <radialGradient id="gb4-blush"><stop stop-color="#ee91ae" stop-opacity=".27"/><stop offset="1" stop-color="#ee91ae" stop-opacity="0"/></radialGradient>
+              <radialGradient id="gb4-smile-skin"><stop offset="0" stop-color="#fff2f2"/><stop offset=".65" stop-color="#fff2f2"/><stop offset="1" stop-color="#fff2f2" stop-opacity="0"/></radialGradient>
               <filter id="gb4-soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".6"/></filter>
             </defs>
             <g class="gb4-lids" filter="url(#gb4-soft)">
               <path d="M687 520 Q690 510 710 503 Q721 497 736 498 Q747 497 757 507 L754 515 Q751 528 742 533 Q727 540 710 535 Q696 531 687 520Z" fill="url(#gb4-lid-l)"/>
               <path d="M795 504 Q800 493 813 489 Q827 485 840 486 Q849 488 852 493 L849 504 Q845 515 832 521 Q812 528 801 518Z" fill="url(#gb4-lid-r)"/>
             </g>
-            <g class="gb4-happy-line" fill="none" stroke="#765462" stroke-width="3" stroke-linecap="round">
-              <path d="M692 523 Q715 501 747 515 M800 507 Q820 485 846 500"/>
-              <path d="M693 523 l-4 -4 M745 515 l3 -3 M801 507 l-4 -4 M844 500 l4 -4" stroke-width="1.8"/>
+            <g class="gb4-happy-line" fill="#895c70">
+              <path d="M696 521 Q717 508 746 517 Q721 511 697 523Z"/>
+              <path d="M803 506 Q822 494 845 502 Q822 498 804 508Z"/>
             </g>
             <g class="gb4-sleep-line" fill="none" stroke="#785565" stroke-width="2.9" stroke-linecap="round">
               <path d="M693 520 Q721 535 748 513 M801 505 Q823 518 846 496"/>
               <path d="M696 522 l-4 -2 M804 508 l-4 -3" stroke-width="1.8"/>
             </g>
             <g class="gb4-blush">
-              <ellipse cx="711" cy="541" rx="24" ry="10" fill="url(#gb4-blush)"/><ellipse cx="828" cy="532" rx="22" ry="10" fill="url(#gb4-blush)"/>
-              <g stroke="#e59aaf" stroke-width="1.7" opacity=".64" stroke-linecap="round"><path d="M698 537 l-3 5 M704 537 l-3 5 M710 538 l-3 5 M822 528 l-3 5 M828 528 l-3 5 M834 529 l-3 5"/></g>
+              <ellipse cx="709" cy="540" rx="25" ry="12" fill="url(#gb4-blush)"/><ellipse cx="827" cy="528" rx="24" ry="12" fill="url(#gb4-blush)"/>
             </g>
-            <g class="gb4-mouth gb4-mouth-smile"><ellipse cx="782" cy="540" rx="11" ry="7" fill="#fff2f1" filter="url(#gb4-soft)"/><path d="M775 539 Q781 547 790 537 Q787 547 782 548 Q778 547 775 539Z" fill="#c78097" stroke="#9f687f" stroke-width="1.5"/></g>
-            <g class="gb4-mouth gb4-mouth-shy"><ellipse cx="782" cy="540" rx="10" ry="6" fill="#fff2f1"/><path d="M777 540 Q782 545 788 539" fill="none" stroke="#ad748a" stroke-width="2" stroke-linecap="round"/></g>
+            <g class="gb4-mouth gb4-mouth-smile"><ellipse cx="782" cy="540" rx="12.5" ry="7.5" fill="url(#gb4-smile-skin)"/><path d="M775.5 539.1 C778.5 543.8 783.8 545 788.6 538.1 C785.6 540.6 780.3 541.9 775.5 539.1Z" fill="#ab7388"/><path d="M777 540 Q782 544.3 787.5 539.1" stroke="#a2677d" stroke-width=".7" fill="none" stroke-linecap="round"/></g>
+            <g class="gb4-mouth gb4-mouth-shy"><ellipse cx="782" cy="540" rx="12.5" ry="7.5" fill="url(#gb4-smile-skin)"/><path d="M776.8 539.6 Q782.4 545 787.4 538.7" fill="none" stroke="#ad748a" stroke-width="1.45" stroke-linecap="round"/></g>
             <g class="gb4-mouth gb4-mouth-sleep"><ellipse cx="782" cy="540" rx="10" ry="6" fill="#fff2f1"/><ellipse cx="782" cy="541" rx="2.7" ry="2.3" fill="#c58a9f"/></g>
             <g class="gb4-mouth gb4-mouth-yawn"><ellipse cx="782" cy="540" rx="12" ry="8" fill="#fff2f1"/><ellipse cx="782" cy="540" rx="6" ry="7" fill="#b4758a" stroke="#a56b82" stroke-width="1.4"/><ellipse cx="782" cy="544" rx="3" ry="1.8" fill="#e8a0ad"/></g>
             <g class="gb4-mouth gb4-mouth-eat"><ellipse cx="782" cy="540" rx="12" ry="8" fill="#fff2f1"/><g class="gb4-chew"><ellipse cx="782" cy="540" rx="5.7" ry="4.8" fill="#bf8196"/><ellipse cx="782" cy="542.5" rx="3.2" ry="1.6" fill="#f2b5bf"/></g></g>
@@ -1366,7 +1367,7 @@
   catalog.forEach(c=>addOption(gbGet("gb-pet-select"),c.id,c.name));
   const shortcuts=node("div",undefined,"gb-tools");
   function shortcut(label,fn){const b=node("button",label,"gb-btn");b.type="button";b.addEventListener("click",fn);return b;}
-  shortcuts.append(shortcut("🐣 Nhà Gà Bông · LIVING V4",()=>open(petDialog)),shortcut("💌 Feedback & Đánh giá",()=>open(feedback)));
+  shortcuts.append(shortcut("🐣 Nhà Gà Bông · LIVING V4.1",()=>open(petDialog)),shortcut("💌 Feedback & Đánh giá",()=>open(feedback)));
   const hero=document.querySelector("#main-view .hero");
   if(hero)hero.after(shortcuts);else document.querySelector(".navbar")?.after(shortcuts);
   const detail=document.querySelector(".char-page-info");
@@ -1778,10 +1779,10 @@ if (petDialog.open && scene.dataset.face!=="sleep" && scene.dataset.face!=="yawn
       if(effect!=="rest"||now>=effectUntil){showSpeech("Bé ngủ một chút nha... zZ",4500);nextIdleSpeech=now+12000;}
     }else if(kind!=="sleep")sleepNotified=false;
     setFace(kind);
-    const eyesOpen=["idle","feed","gift","sad"].includes(kind);
+    const eyesOpen=["idle","feed","gift","sad","happy","bath","shy"].includes(kind);
     if(!eyesOpen||reduced?.matches){blinkUntil=0;scene.classList.remove("gb4-blink");if(now>=nextBlink)randomBlink(now);}
     else{
-      if(now>=nextBlink){blinkUntil=now+180;randomBlink(now);}
+      if(now>=nextBlink){blinkUntil=now+140;randomBlink(now);}
       scene.classList.toggle("gb4-blink",now<blinkUntil);
     }
   }
