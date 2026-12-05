@@ -1320,16 +1320,18 @@
   let nextIdleSpeech = 0;
   let lastIdleIndex = -1;
 
-  function showSpeech(text, duration = 7000) {
-    const floatEl = $("gb-floating-speech");
-    const bottomEl = $("gb-speech");
-    if (floatEl) {
-      floatEl.textContent = text;
-      floatEl.hidden = false;
-    }
-    if (bottomEl) bottomEl.textContent = text;
-    speechVisibleUntil = Date.now() + duration;
+  function showSpeech(text, duration = 4000) {
+  const floatEl = $("gb-floating-speech");
+  const bottomEl = $("gb-speech");
+  if (floatEl) {
+    floatEl.hidden = true;
+    floatEl.textContent = text;
+    void floatEl.offsetWidth;
+    floatEl.hidden = false;
   }
+  if (bottomEl) bottomEl.textContent = text;
+  speechVisibleUntil = Date.now() + duration;
+}
 
   function hideSpeech() {
     const floatEl = $("gb-floating-speech");
@@ -1348,8 +1350,8 @@
   function selectPet(id){
     if(!catalog.some(c=>c.id===String(id)))id="default";
     if(state)persistPet();selected=String(id);save("selectedPet",selected);loadPet();effect="";effectUntil=0;
-    showSpeech("Chào cậu! ♡", 7000);
-nextIdleSpeech = Date.now() + 15000;
+    showSpeech("Chào cậu! ♡", 4000);
+nextIdleSpeech = Date.now() + 8000;
     $("gb-pet-status").textContent="Đã chọn "+byId(selected).name+".";
     nextIdleSpeech = Date.now() + 15000;
     refreshPet();draw();
@@ -1399,8 +1401,8 @@ nextIdleSpeech = Date.now() + 15000;
     state.cooldowns[key]=now+8000;effect=key;effectUntil=now+(key==="rest"?4500:2300);
     
     // Hiện lời thoại hành động trên đầu
-    showSpeech(a.msg, key === "rest" ? 4500 : 7000);
-nextIdleSpeech = now + 15000;
+    showSpeech(a.msg, key === "rest" ? 4000 : 4000);
+nextIdleSpeech = now + 8000;
     
     $("gb-pet-status").textContent="+"+a.xp+" EXP"+(a.coins>=0?" · +":" · ")+a.coins+" 🌾"+(state.level>before?" · 🎉 Lên Lv."+state.level+"! Thưởng 15 hạt thóc.":"");
     nextIdleSpeech = now + 15000; // reset timer idle sau khi hành động
@@ -1477,19 +1479,18 @@ if (petDialog.open && !active && now >= nextIdleSpeech) {
       effectLayer.replaceChildren();
     }
 
+   
     // Ẩn lời thoại khi hết thời gian
-    if (speechVisibleUntil > 0 && now >= speechVisibleUntil) {
-      hideSpeech();
-      speechVisibleUntil = 0;
-    }
+if (speechVisibleUntil > 0 && now >= speechVisibleUntil) {
+  hideSpeech();
+  speechVisibleUntil = 0;
+}
 
-    // Tự động hiện lời thoại idle mỗi 15 giây (chỉ khi không đang action và dialog đang mở)
-    if (petDialog.open && !active && now >= nextIdleSpeech) {
-      showSpeech(pickIdleSpeech(), 7000);
-      nextIdleSpeech = now + 15000;
-    }
-  }
-
+// Tự động hiện lời thoại idle mỗi 8 giây
+if (petDialog.open && !active && now >= nextIdleSpeech) {
+  showSpeech(pickIdleSpeech(), 4000);
+  nextIdleSpeech = now + 8000;
+}
   function startAnimation(){
     draw();
     if(!frameId){
