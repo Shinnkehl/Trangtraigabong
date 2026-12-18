@@ -1528,5 +1528,28 @@ Hắn đưa hộp bánh nhỏ đến ngay trước tầm mắt em, tông giọng
     image: "./images/hua-xuyen.jpg", 
     link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221I8KmzBcOxMVsBBGsVt5sScurTeRJcA-0%22%5D,%22action%22:%22open%22,%22userId%22:%22105592561326338206805%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing" 
   },
+  {
+    id: 26,
+    name: "CHÀO MỪNG ĐẾN VỚI: LỚP HỌC ĐỀ CAO THỰC LỰC SS1",
+    intro: "",
+    content: `
+╭⨾𓍢ִ໋ྀི♬⋆.˚♪⋆꙳•❅• •❆ ₊⋆𓆉𓆝 𓆟 𓆞 𓆝 𓆟
+
+Tháng Tư gõ cửa cùng những cánh hoa anh đào rơi lả tả trong gió. Trước mắt bạn là cánh cổng đồ sộ của Trường Cao trung Bồi dưỡng Nâng cao Tokyo – ngôi trường danh giá do chính phủ Nhật Bản tài trợ với tỷ lệ đỗ đại học và có việc làm lên tới 100%.
+
+Nơi đây không đơn thuần là một ngôi trường, mà là một thế giới mở thu nhỏ hoàn toàn tách biệt với bên ngoài. Bạn có toàn quyền tự do khám phá mọi ngóc ngách: từ trung tâm thương mại Keyaki sầm uất, những quán cà phê sang trọng, khu ký túc xá hiện đại cho đến những góc khuất ít người qua lại sau tòa nhà học thuật. Đặc biệt hơn cả, ngay trong ngày nhập học đầu tiên, chiếc điện thoại của bạn rung lên với thông báo:  Tài khoản vừa nhận được 100.000 Điểm Cá Nhân (tương đương 100.000 Yên). Tại đây, tiền – hay đúng hơn là Điểm số – có thể mua được mọi thứ.
+
+Thế nhưng, liệu đây có thực sự là thiên đường học đường trong mơ?
+
+Ẩn sau lớp vỏ bọc hào nhoáng và tự do tuyệt đối đó là một chiến trường tâm lý ngầm đầy khốc liệt. Dưới hệ thống S-System tàn nhẫn, thực lực là thước đo duy nhất. Học sinh bị phân cấp khắc nghiệt từ lớp A danh giá đến lớp D – nơi bị coi là "phế phẩm". Những bài kiểm tra bất ngờ, những kỳ thi đặc biệt trên đảo hoang, những liên minh mong manh và những nhát dao đâm sau lưng... tất cả đều đang chờ đón bạn ở phía trước.
+
+Bạn chọn kết bạn, đối đầu hay hợp tác? với những cái tên quen thuộc:  Ayanokoji Kiyotaka, Horikita Suzune, Kushida Kikyo, Ryuen Kakeru, Ichinose Honami hay Sakayanagi Arisu... hoặc tự tạo ra một thế lực của riêng mình...
+
+╰⨾𓍢ִ໋ ྀི♬⋆.˚♪⋆꙳•❅• •❆ ₊⋆𓆉𓆝 𓆟 𓆞 𓆝 𓆟`,
+    tags: ["anime"],
+    khu: "Chuồng anime",
+    image: "./images/jztr.jpg", 
+    link: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221C-uzSnTZzHsHsSdyj9tAa-gM6SQDKow5%22%5D,%22action%22:%22open%22,%22userId%22:%22105592561326338206805%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing" 
+  },
 
 ];
